@@ -95,6 +95,9 @@ When I'm not in the lab or buried in MATLAB simulations, I'm usually playing the
 
 ## **📰 Recent GitHub Activity**
 
+<!--START_SECTION:activity-->
+<!--END_SECTION:activity-->
+
 <div align="center">
 
 #### 🌸 Recent Contributions · Last 31 Days
