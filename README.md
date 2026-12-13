@@ -66,6 +66,10 @@ B.Tech Biomedical Engineering student at Adamas University, driven by two questi
 - 🌐 **[Social OS (Infinity OS)](https://github.com/SudhaMondal/Social_OS_-Infinity_OS-_-_-)** — A glassmorphic social desktop concept that brings Facebook, Instagram, and X into one interface, with a floating dock, navigation hub, and customisation options.
 - 🧪 **[ScentLab](https://github.com/SudhaMondal/ScentLab)** — A perfume-discovery and maker workbench for exploring fragrance concepts, scaling example recipes, recording experiments, bookmarking creations, and browsing a scent reference codex.
 
+## 🤝 Collaborations
+
+- 🍽️ **[Safe Menu](https://github.com/SmartMeenu/safe_menu)** *(with [@SmartMeenu](https://github.com/SmartMeenu))* — Supported project coordination, documentation, and research for a food-safety platform focused on allergen-aware menus, real-time item availability, and privacy-conscious customer experiences.
+
 <img src="https://raw.githubusercontent.com/SudhaMondal/SudhaMondal/main/assets/divider.svg?v=cute-realistic-whales-oysters-seahorse-20261127" alt="" width="100%"/>
 
 ## 🎨 Beyond the Lab
