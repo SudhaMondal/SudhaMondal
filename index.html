@@ -1198,6 +1198,108 @@ body.desk-day-mode .anime-scene:after{background:radial-gradient(ellipse at 68% 
 @media(prefers-reduced-motion:reduce){.desk-prop,.shelf-book,.scene-lamp,.scene-monitor,.scene-book{transition:none!important}.music-wave i{animation:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style id="traditional-90s-cel-finish">
+:root{
+ --bg:#e9e1cb!important;--panel:#f4eedc!important;--text:#293b34!important;
+ --muted:#68756a!important;--cel-ink:#293b34;--cel-paper:#f4eedc;
+ --cel-sage:#a5b095;--cel-teal:#668e88;--cel-amber:#d3a45f;
+ --cel-rose:#b98270;
+}
+/* Gouache-painted world: warm, quiet pigments instead of glossy digital gradients. */
+html,body{background-color:var(--bg)!important;color:var(--text)!important}
+body{
+ background:
+  radial-gradient(ellipse at 16% 9%,#f5edda 0,transparent 34%),
+  radial-gradient(ellipse at 88% 82%,#c2c8ad 0,transparent 38%),
+  #e9e1cb!important;
+ text-shadow:.22px 0 #b9827020,-.22px 0 #668e8820;
+}
+body:after{
+ opacity:.065!important;
+ background-image:
+  repeating-radial-gradient(circle at 17% 29%,#293b35 0 .42px,transparent .72px 3.2px),
+  repeating-linear-gradient(0deg,transparent 0 5px,#6c594012 6px,transparent 7px 11px),
+  repeating-linear-gradient(113deg,transparent 0 7px,#6c59400c 8px,transparent 9px 15px)!important;
+ mix-blend-mode:multiply!important;
+}
+/* Inked edges and compact, offset shadows imitate stacked animation cels. */
+body .site-nav,body .station-track>.hub-hero,body .station-track>section[data-sector],
+body .card,body .notebook-card,body .timeline-item,body .skill-group,
+body .credential,body .approach-step,body .practice-item,body .album-card,
+body .creative-background,body .music-player,body .journey-intro-content{
+ border:2px solid var(--cel-ink)!important;
+ border-radius:4px 10px 4px 10px!important;
+ box-shadow:3px 4px 0 #293b3530,6px 7px 0 #668e8815!important;
+ background-color:#f4eedcf2!important;
+ backdrop-filter:blur(2px) saturate(.82);
+}
+body .station-track>.hub-hero,body .station-track>section[data-sector]{
+ background:linear-gradient(135deg,#f7f1e1f5,#eae4d1f5)!important;
+ box-shadow:5px 6px 0 #293b3540,9px 10px 0 #668e8818!important;
+}
+body .site-nav{background:#f4eedcf2!important;box-shadow:3px 4px 0 #293b3540!important}
+body .card:hover,body .notebook-card:hover,body .album-card:hover{
+ transform:translate(-1px,-1px);
+ box-shadow:4px 5px 0 #293b3545,7px 8px 0 #668e881c!important;
+}
+/* Flat cel-painted controls: no glassy gradients or soft floating shadows. */
+body .btn,body .retro-action,body .start-ride-button,body button:not(.window-star){
+ border:2px solid var(--cel-ink)!important;border-radius:3px 8px 3px 8px!important;
+ background:#d9dfca!important;color:#293b34!important;
+ box-shadow:3px 3px 0 #293b3540!important;font-weight:900!important;
+}
+body .btn.primary,body .retro-action.primary,body .start-ride-button{
+ background:#d8b477!important;color:#293b34!important;
+}
+body .site-nav .navlinks a{font-weight:900!important;text-shadow:.35px 0 #293b35}
+body .site-nav .navlinks a:hover,body .site-nav .navlinks a.active{
+ background:#668e88!important;color:#fff8e8!important;
+}
+/* Crisp anime key art, with a second translucent cel visibly offset behind it. */
+body .anime-scene{
+ border:3px solid #293b34!important;border-radius:3px!important;
+ outline:5px solid #f4eedcaa!important;outline-offset:-12px;
+ box-shadow:5px 6px 0 #293b3555,9px 10px 0 #668e8825!important;
+ filter:saturate(.84) contrast(1.035)!important;
+}
+body .anime-scene:before{
+ background:
+  repeating-linear-gradient(0deg,#293b3508 0 1px,transparent 1px 4px),
+  linear-gradient(90deg,#b9827009,transparent 18%,transparent 82%,#668e880b)!important;
+ mix-blend-mode:multiply!important;opacity:.85;
+}
+body .anime-scene:after{
+ background:linear-gradient(115deg,#fff3,transparent 24%,transparent 78%,#668e8810)!important;
+ opacity:.7;
+}
+/* Hard-edged shadows on illustrated props; keep glow only at actual light sources. */
+body .scene-window{border-color:#514b43!important;box-shadow:inset 0 0 0 3px #f4eedc,4px 5px 0 #293b3550!important}
+body .scene-desk{box-shadow:0 6px 0 #293b35!important}
+body .scene-lamp:before{filter:drop-shadow(0 0 5px #e8c77c)!important}
+body.desk-day-mode .scene-lamp:before{filter:saturate(.55) brightness(.8)!important}
+body .window-star{text-shadow:2px 2px 0 #293b3528,0 0 13px #f4eedc70!important}
+body.desk-day-mode .window-star{text-shadow:2px 2px 0 #8e68452c,0 0 15px #e9bd6b88!important}
+/* Restrained analog capture: tiny color fringing and soft halation around bright points. */
+body .retro-hero h1,body .section-head h2,body .station-main h2{
+ text-shadow:.45px 0 #b9827030,-.45px 0 #668e8830!important;
+}
+body .scene-monitor,body .scene-lamp,body .window-star{
+ isolation:isolate;
+}
+body .scene-monitor{filter:drop-shadow(1px 0 #b9827020) drop-shadow(-1px 0 #668e8820)}
+/* Warm, desaturated ink-and-paper palette across text and decorative details. */
+body .hub-label,body .retro-kicker,body .eyebrow,body .notebook-kicker,
+body .timeline-date,body .approach-step:before{color:#8b7054!important}
+body .card h3,body .timeline-item h3,body .skill-group h3,
+body .practice-item h3,body .notebook-card h3{color:#344b40!important}
+body .card p,body .timeline-item p,body .skill-group p,
+body .practice-item p,body .section-intro{color:#68756a!important}
+body .tag,body .language-pill{background:#e5e5d5!important;border:1px solid #52685a!important;color:#40584d!important}
+@media(prefers-reduced-motion:reduce){
+ body .card:hover,body .notebook-card:hover,body .album-card:hover{transform:none}
+}
+</style>
 </head><body id="top" class="journey-locked"><div class="journey-intro" id="rideIntro" role="dialog" aria-modal="true" aria-label="Welcome to Sudha portfolio"><div class="ride-orbit" aria-hidden="true"></div><span class="ride-spark one" aria-hidden="true">✳</span><span class="ride-spark two" aria-hidden="true">✦</span><span class="ride-spark three" aria-hidden="true">✧</span><div class="ride-intro-content"><div class="ride-intro-mark">SUDHA. STUDIO · AN INTERACTIVE PORTFOLIO</div><h1 class="ride-intro-title">Ready for<br><span>the ride?</span></h1><p class="ride-intro-copy">A little journey through biomedical engineering, ideas, experiments and the things I love making. Pick a direction, follow your curiosity.</p><button class="start-ride-button" id="startRide" type="button">START RIDE <span aria-hidden="true">↗</span></button><div class="journey-scroll-hint">SCROLL TO EXPLORE</div></div></div><div class="reading-progress" id="readingProgress"></div><div class="studio-atmosphere" aria-hidden="true"><span class="studio-petal petal-a"></span><span class="studio-petal petal-b"></span><span class="studio-petal petal-c"></span><span class="studio-petal petal-d"></span><span class="studio-petal petal-e"></span></div><div class="wrap"><div class="station-hud"><span><i class="hud-dot"></i>STATION ONLINE · ALL DECKS CONNECTED</span><span class="hud-right"><span>SECTOR EARTH ORBIT</span><strong>CREW MEMBER: SUDHA</strong></span></div><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="#top">SUDHA<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#beyond">Creative</a><a href="#bookshelf">Bookshelf</a><a href="#contact">Contact</a></div></nav><div class="journey-rail" aria-label="Journey progress"><a href="#about" aria-label="about"><span>about</span></a><a href="#research" aria-label="research"><span>research</span></a><a href="#notebook" aria-label="notebook"><span>notebook</span></a><a href="#projects" aria-label="projects"><span>projects</span></a><a href="#education" aria-label="education"><span>education</span></a><a href="#credentials" aria-label="credentials"><span>credentials</span></a><a href="#skills" aria-label="skills"><span>skills</span></a><a href="#learning" aria-label="learning"><span>learning</span></a><a href="#languages" aria-label="languages"><span>languages</span></a><a href="#experience" aria-label="experience"><span>experience</span></a><a href="#publication" aria-label="publication"><span>publication</span></a><a href="#approach" aria-label="approach"><span>approach</span></a><a href="#beyond" aria-label="beyond"><span>beyond</span></a><a href="#bookshelf" aria-label="bookshelf"><span>bookshelf</span></a><a href="#album" aria-label="album"><span>album</span></a><a href="#contact" aria-label="contact"><span>contact</span></a></div><main class="station-main"><header class="hub-hero retro-hero">
   <div class="retro-hero-copy">
     <div class="hub-label">✦ PERSONAL PORTFOLIO · EARTH ORBIT STATION 07</div>
