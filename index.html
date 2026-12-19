@@ -698,6 +698,20 @@
       .orb,.portrait:after{animation:none!important}
     }
 
+
+    /* Responsive QA fixes: contain decorative motion and let tablet navigation wrap */
+    html,body{overflow-x:clip}
+    @media(max-width:900px){
+      .nav{flex-wrap:wrap;gap:12px}
+      .navlinks{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:8px 14px}
+    }
+    @media(max-width:760px){
+      .navlinks{width:100%;max-width:100%;justify-content:flex-start;flex-wrap:wrap}
+    }
+    @media(max-width:430px){
+      .navlinks{width:100%;max-width:100%;display:flex;flex-wrap:wrap}
+    }
+
 </style>
 </head>
 <body>
