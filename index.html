@@ -812,9 +812,49 @@
     }
     @media(max-width:430px){.station-hud{align-items:flex-start}.station-hud .hud-right span:last-child{display:none}.hero h1{font-size:clamp(3.3rem,15vw,4.3rem)}.portrait{min-height:315px}}
     @media(prefers-reduced-motion:reduce){.portrait:after{animation:none!important}}
-\n  </style>
+\n  
+    /* Immersive launch sequence — an original space-station interpretation */
+    .launch-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;padding:28px;background:radial-gradient(ellipse at 50% 42%,#55436f 0%,#24213e 42%,#11172c 100%);color:#fff8ff;opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease}
+    .launch-screen.departed{opacity:0;visibility:hidden;pointer-events:none}
+    .launch-screen:before,.launch-screen:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:min(76vw,760px);aspect-ratio:1;transform:rotate(-22deg);box-shadow:0 0 0 32px #ffffff05,0 0 0 78px #ffffff03}
+    .launch-screen:after{width:min(54vw,520px);transform:rotate(35deg);border-color:#f4c6e455}
+    .launch-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 22%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 16%,#f6c9e9 98%,transparent),radial-gradient(1.5px 1.5px at 70% 72%,#fff 98%,transparent),radial-gradient(2px 2px at 23% 78%,#d9d0ff 98%,transparent),radial-gradient(1px 1px at 91% 53%,#fff 98%,transparent),radial-gradient(1px 1px at 43% 12%,#fff 98%,transparent);background-size:100% 100%;opacity:.85}
+    .launch-content{position:relative;z-index:2;width:min(760px,100%);text-align:center}
+    .launch-kicker{font:700 .72rem 'DM Sans',sans-serif;letter-spacing:.28em;color:#f5c8e7;text-transform:uppercase}
+    .launch-title{font:600 clamp(3.3rem,10vw,7.5rem)/.9 'Fredoka',sans-serif;letter-spacing:-.055em;margin:22px 0 18px;color:#fff8ff;text-shadow:0 8px 40px #d5b5ff55}
+    .launch-title span{display:block;color:#e9c5ef}
+    .launch-copy{max-width:470px;margin:0 auto;color:#e2d8ef;font-size:1rem}
+    .launch-art{position:relative;width:220px;height:160px;margin:8px auto 24px}
+    .launch-planet{position:absolute;width:112px;height:112px;left:54px;top:22px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe5f2,#d5b8f3 48%,#8273b2 78%);box-shadow:0 0 55px #d6b5ff75}
+    .launch-ring{position:absolute;width:210px;height:68px;left:5px;top:47px;border:2px solid #f6d4edb8;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 18px #e9c5ef55}
+    .launch-station{position:absolute;z-index:2;left:78px;top:0;width:64px;height:24px;border:2px solid #fff0fb;background:linear-gradient(90deg,#b9b0e9,#fff0fa,#c2d8f5);border-radius:7px;transform:rotate(-18deg);box-shadow:0 0 18px #f4c6e455}
+    .launch-station:before,.launch-station:after{content:"";position:absolute;top:5px;width:34px;height:12px;background:#9ec7e9;border:1px solid #e8f6ff;box-shadow:0 0 10px #b4d9ff66}
+    .launch-station:before{right:100%;margin-right:3px}.launch-station:after{left:100%;margin-left:3px}
+    .launch-button{display:inline-flex;align-items:center;gap:13px;margin-top:28px;padding:15px 25px;border:1px solid #ffe8f5;background:linear-gradient(110deg,#f4c6e5,#d7c6ff);border-radius:999px;color:#35294b;font:800 .9rem 'DM Sans',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 38px #e6c5ff40;transition:transform .25s,box-shadow .25s}
+    .launch-button:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 48px #e6c5ff70}
+    .launch-hint{display:block;margin-top:16px;color:#c9bedc;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+    body.launch-locked{overflow:hidden}
+    @media(prefers-reduced-motion:no-preference){.launch-planet{animation:planetBob 5s ease-in-out infinite}.launch-ring{animation:ringDrift 9s ease-in-out infinite}.launch-stars{animation:starPulse 5s ease-in-out infinite alternate}}
+    @keyframes planetBob{50%{transform:translateY(-8px)}}@keyframes ringDrift{50%{transform:rotate(-12deg) scale(1.04)}}@keyframes starPulse{to{opacity:.55}}
+    @media(max-width:520px){.launch-art{transform:scale(.86);margin:0 auto 10px}.launch-title{font-size:clamp(3.2rem,16vw,5rem)}.launch-copy{font-size:.92rem}}
+    @media(prefers-reduced-motion:reduce){.launch-screen{transition:none}}
+
+  </style>
 </head>
 <body>
+
+  <div class="launch-screen" id="launchScreen" role="dialog" aria-modal="true" aria-labelledby="launchTitle">
+    <div class="launch-stars" aria-hidden="true"></div>
+    <div class="launch-content">
+      <div class="launch-kicker">SUDHA. STUDIO · ORBITAL STATION 07</div>
+      <div class="launch-art" aria-hidden="true"><div class="launch-ring"></div><div class="launch-planet"></div><div class="launch-station"></div></div>
+      <h1 class="launch-title" id="launchTitle">Ready for <span>take-off?</span></h1>
+      <p class="launch-copy">A little space to explore science, technology, research and all the curious things in between.</p>
+      <button class="launch-button" id="startRide" type="button">Start the ride <span aria-hidden="true">↗</span></button>
+      <span class="launch-hint">An interactive journey through my universe</span>
+    </div>
+  </div>
+
   <div class="studio-atmosphere" aria-hidden="true">
     <span class="studio-petal petal-a"></span><span class="studio-petal petal-b"></span><span class="studio-petal petal-c"></span><span class="studio-petal petal-d"></span><span class="studio-petal petal-e"></span>
     <svg class="studio-wave-lines" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
@@ -1138,6 +1178,24 @@
           revealTargets.forEach(el=>revealObserver.observe(el));
         }
       }
+    })();
+  </script>
+
+
+  <script>
+    (function launchExperience(){
+      const gate=document.getElementById("launchScreen");
+      const start=document.getElementById("startRide");
+      if(!gate||!start)return;
+      document.body.classList.add("launch-locked");
+      start.addEventListener("click",()=>{
+        gate.classList.add("departed");
+        document.body.classList.remove("launch-locked");
+        window.setTimeout(()=>gate.remove(),950);
+      },{once:true});
+      document.addEventListener("keydown",event=>{
+        if(event.key==="Escape"&&gate.isConnected){start.focus();}
+      });
     })();
   </script>
 
