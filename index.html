@@ -992,7 +992,37 @@ main section[data-sector]:before{border:1px solid #c7a4a4!important;border-radiu
 @media(max-width:560px){.wrap{width:calc(100% - 16px)!important;padding:0 12px 10px!important}.station-hud{margin:0 -12px!important;padding:9px 10px!important;font-size:.52rem!important}.site-nav{margin:0 -12px!important;padding:10px!important}.hud-right{display:none!important}.hub-hero h1{font-size:clamp(2.7rem,13vw,4rem)!important}.anime-scene{height:300px!important}.scene-window{width:55%;height:40%}.window-earth{width:62px;height:62px}.scene-person{left:30%;width:38%}.scene-holo{right:7%;width:64px;height:64px}.scene-lamp{right:-2%;transform:scale(.8);transform-origin:bottom right}.scene-monitor{left:3%;width:40%}.scene-caption{font-size:.46rem!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
-</head><body id="top"><div class="reading-progress" id="readingProgress"></div><div class="studio-atmosphere" aria-hidden="true"><span class="studio-petal petal-a"></span><span class="studio-petal petal-b"></span><span class="studio-petal petal-c"></span><span class="studio-petal petal-d"></span><span class="studio-petal petal-e"></span></div><div class="wrap"><div class="station-hud"><span><i class="hud-dot"></i>STATION ONLINE · ALL DECKS CONNECTED</span><span class="hud-right"><span>SECTOR 07 · EARTH ORBIT</span><strong>CREW MEMBER: SUDHA</strong></span></div><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="#top">SUDHA<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#beyond">Beyond</a><a href="#contact">Contact</a></div></nav><main class="station-main"><header class="hub-hero retro-hero">
+<style id="station-destinations">
+/* Multi-destination station navigation */
+.deck-directory{margin:8px 0 58px;padding:28px 0 18px;border-top:1px dashed #aaa095}
+.deck-directory-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.deck-directory-head h2{margin:5px 0;font:600 clamp(1.8rem,4vw,2.6rem) 'Zen Maru Gothic',sans-serif;color:#343342}
+.deck-directory-head p{margin:0;color:#716b65;font-size:.9rem;max-width:400px}
+.deck-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.station-destination{position:relative;display:flex;flex-direction:column;min-height:176px;padding:20px;border:1px solid #b8ae9d;border-radius:9px;background:linear-gradient(145deg,#f9f4e9,#e7e1d5);box-shadow:0 3px 0 #9b9388,0 9px 20px #51483b18;color:#343342;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.station-destination:hover{transform:translateY(-4px);box-shadow:0 6px 0 #9b9388,0 16px 28px #51483b25}
+.station-destination .dest-icon{font-size:1.7rem}
+.station-destination small{margin:13px 0 5px;color:#9a5d70;font:600 .62rem 'IBM Plex Mono',monospace;letter-spacing:.13em}
+.station-destination strong{font:700 1.15rem 'Zen Maru Gothic',sans-serif}
+.station-destination span:last-child{margin-top:7px;color:#716b65;font-size:.8rem;line-height:1.5}
+.deck-page-heading{display:none;margin:32px 0 18px;padding:24px 26px;border:1px solid #b8ae9d;border-radius:9px;background:linear-gradient(120deg,#e9e1d5,#f6f0df)}
+.deck-page-heading .deck-eyebrow{color:#9a5d70;font:600 .64rem 'IBM Plex Mono',monospace;letter-spacing:.16em}
+.deck-page-heading h1{margin:8px 0 5px;font:700 clamp(2rem,5vw,3.5rem) 'Zen Maru Gothic',sans-serif;color:#343342}
+.deck-page-heading p{margin:0;color:#716b65;max-width:720px}
+.deck-page-controls{display:none;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 10px;padding:16px 0;border-top:1px dashed #b8ae9d}
+.deck-page-controls a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #b8ae9d;border-radius:7px;background:#f6f0df;color:#51485b;font:600 .72rem 'IBM Plex Mono',monospace;text-decoration:none}
+.deck-page-controls a.primary{background:#e8d4d5;border-color:#c79aa4;color:#6c4658}
+body.deck-mode .hub-hero,body.deck-mode .deck-directory{display:none!important}
+body.deck-mode .deck-page-heading,body.deck-mode .deck-page-controls{display:flex}
+body.deck-mode main section[data-sector]{display:none!important}
+body.deck-mode main section[data-sector].deck-visible{display:block!important;animation:deckArrive .35s ease both}
+body.deck-mode .site-nav .navlinks{flex-wrap:nowrap;overflow-x:auto;max-width:75vw}
+body.deck-mode .back-top{display:none!important}
+@keyframes deckArrive{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.deck-directory-head{display:block}.deck-directory-head p{margin-top:7px}.deck-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.station-destination{min-height:160px;padding:15px}.deck-page-heading{padding:18px}.deck-page-controls{align-items:stretch}.deck-page-controls a{font-size:.65rem;padding:9px}.deck-page-controls a:last-child{margin-left:auto}}
+@media(max-width:480px){.deck-directory-grid{grid-template-columns:1fr}.station-destination{min-height:135px}.deck-page-controls{gap:7px}.deck-page-controls a{max-width:48%}}
+@media(prefers-reduced-motion:reduce){body.deck-mode main section[data-sector].deck-visible{animation:none}}
+</style></head><body id="top"><div class="reading-progress" id="readingProgress"></div><div class="studio-atmosphere" aria-hidden="true"><span class="studio-petal petal-a"></span><span class="studio-petal petal-b"></span><span class="studio-petal petal-c"></span><span class="studio-petal petal-d"></span><span class="studio-petal petal-e"></span></div><div class="wrap"><div class="station-hud"><span><i class="hud-dot"></i>STATION ONLINE · ALL DECKS CONNECTED</span><span class="hud-right"><span>SECTOR 07 · EARTH ORBIT</span><strong>CREW MEMBER: SUDHA</strong></span></div><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="#top">SUDHA<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#beyond">Beyond</a><a href="#contact">Contact</a></div></nav><main class="station-main"><header class="hub-hero retro-hero">
   <div class="retro-hero-copy">
     <div class="hub-label">✦ PERSONAL PORTFOLIO · EARTH ORBIT STATION 07</div>
     <p class="retro-kicker">BIOMEDICAL ENGINEERING STUDENT / CREATIVE GENERALIST</p>
@@ -1011,7 +1041,7 @@ main section[data-sector]:before{border:1px solid #c7a4a4!important;border-radiu
     <div class="scene-desk"></div><div class="scene-book book-a">FIELD<br>NOTES</div><div class="scene-book book-b">BME<br>2026</div><div class="scene-mug"><i></i><span>☕</span></div>
     <div class="scene-caption">FIG. 01 — A QUIET NIGHT IN ORBIT</div>
   </div>
-</header><section id="about" data-sector="CREW QUARTERS · PROFILE"><div class="about"><div><div class="eyebrow">Profile</div><h2 style="font-family:'Playfair Display',serif;font-size:2.7rem;line-height:1.15;margin:12px 0">A curious mind in a connected universe.</h2><p class="feature-note">Biomedical engineering student · interdisciplinary researcher-in-training · builder · communicator.</p></div><div><p>I am Sudha Mondal, a B.Tech Biomedical Engineering student at Adamas University. I am drawn to ambitious questions at the intersection of biology and engineering: how artificial heart systems can support life, how the brain gives rise to cognition, and how accessible technologies can make scientific tools more useful.</p><p>Alongside my academic interests, I build digital projects, explore design and documentation, and value communication, collaboration and service. My work spans technical experiments, creative software, media experience and community involvement.</p><p>My approach is interdisciplinary: understand the problem carefully, learn the tools, make something tangible, document it clearly, and keep improving it.</p><div class="quote">“From artificial hearts to the architecture of thought — engineering tomorrow’s MedTech.”</div></div></div><div class="section-jump"><span></span><a href="#research">RESEARCH INTERESTS →</a></div></section>
+</header><section class="deck-directory" id="station-map" aria-label="Station destinations"><div class="deck-directory-head"><div><div class="eyebrow">ORBITAL STATION 07 · DESTINATION SELECT</div><h2>Choose your next stop.</h2></div><p>Every room has its own little world. Open a destination, explore at your own pace, then travel anywhere else.</p></div><div class="deck-directory-grid"><a class="station-destination" href="?deck=science-lab"><span class="dest-icon">🧬</span><small>01 · DISCOVERY</small><strong>Science Lab</strong><span>Research interests and field notes</span></a><a class="station-destination" href="?deck=engineering-bay"><span class="dest-icon">🛠️</span><small>02 · MAKING</small><strong>Engineering Bay</strong><span>Projects and technical skills</span></a><a class="station-destination" href="?deck=academy-deck"><span class="dest-icon">📚</span><small>03 · LEARNING</small><strong>Academy Deck</strong><span>Education, credentials and training</span></a><a class="station-destination" href="?deck=mission-control"><span class="dest-icon">🛰️</span><small>04 · WORK</small><strong>Mission Control</strong><span>Experience, publication and approach</span></a><a class="station-destination" href="?deck=observatory"><span class="dest-icon">🌙</span><small>05 · PERSONAL</small><strong>Observatory</strong><span>Creative life, bookshelf and album</span></a><a class="station-destination" href="?deck=docking-port"><span class="dest-icon">✉️</span><small>06 · CONNECT</small><strong>Docking Port</strong><span>Start a conversation or collaborate</span></a></div></section><div class="deck-page-heading" id="deckPageHeading"><div><div class="deck-eyebrow" id="deckPageEyebrow"></div><h1 id="deckPageTitle"></h1><p id="deckPageCopy"></p></div></div><section id="about" data-sector="CREW QUARTERS · PROFILE"><div class="about"><div><div class="eyebrow">Profile</div><h2 style="font-family:'Playfair Display',serif;font-size:2.7rem;line-height:1.15;margin:12px 0">A curious mind in a connected universe.</h2><p class="feature-note">Biomedical engineering student · interdisciplinary researcher-in-training · builder · communicator.</p></div><div><p>I am Sudha Mondal, a B.Tech Biomedical Engineering student at Adamas University. I am drawn to ambitious questions at the intersection of biology and engineering: how artificial heart systems can support life, how the brain gives rise to cognition, and how accessible technologies can make scientific tools more useful.</p><p>Alongside my academic interests, I build digital projects, explore design and documentation, and value communication, collaboration and service. My work spans technical experiments, creative software, media experience and community involvement.</p><p>My approach is interdisciplinary: understand the problem carefully, learn the tools, make something tangible, document it clearly, and keep improving it.</p><div class="quote">“From artificial hearts to the architecture of thought — engineering tomorrow’s MedTech.”</div></div></div><div class="section-jump"><span></span><a href="#research">RESEARCH INTERESTS →</a></div></section>
 <section id="research" data-sector="SCIENCE LAB · RESEARCH INTERESTS"><div class="section-head"><div><div class="eyebrow">Questions that inspire me</div><h2>Research interests</h2></div><p>Long-term questions and developing areas of exploration — not a claim of completed or published research.</p></div><div class="grid">
         <article class="card"><div class="symbol">🫀</div><h3>Total Artificial Heart Systems</h3><p>Mechanical circulatory support, artificial organ engineering, cardiac biomechanics and the design challenges of supporting circulation.</p></article>
         <article class="card"><div class="symbol">🧠</div><h3>Cognitive Neuroscience & Neural Engineering</h3><p>The neural architecture of cognition, brain-centred technology and the interface between nervous systems and engineering.</p></article>
@@ -1107,10 +1137,52 @@ main section[data-sector]:before{border:1px solid #c7a4a4!important;border-radiu
         <div class="album-grid"><div class="album-detail" id="personal-photo-album"></div></div>
       <div class="section-jump"><a href="#bookshelf">← BOOKSHELF</a><a href="#contact">CONNECT →</a></div></section>
 <section id="contact" data-sector="DOCKING PORT · CONNECT"><div class="section-head"><div><div class="eyebrow">07 · DOCKING PORT</div><h2>Docking port</h2></div><p>Open to meaningful conversations around biomedical engineering, research, MedTech, creative technology and interdisciplinary collaboration.</p></div><div class="actions"><a class="btn primary" href="https://linkedin.com/in/i-am-sudha-mondal">LinkedIn ↗</a><a class="btn" href="https://github.com/SudhaMondal">GitHub ↗</a><a class="btn" href="https://orcid.org/0009-0006-2752-1684">ORCID ↗</a><a class="btn" href="https://x.com/__SudhaMondal__">X ↗</a></div><div class="section-jump"><a href="#album">← PHOTO ALBUM</a><a href="#top">Back to orbit ↑</a></div></section></main><footer class="site-footer"><span>© 2026 Sudha Mondal · SUDHA. STUDIO</span><span>ORBITAL STATION 07 · ONE UNIVERSE, MANY CURIOSITIES</span></footer></div><button class="back-top" id="backTop" type="button">↑ Back to top</button><script>
-(()=>{const links=[...document.querySelectorAll('.site-nav .navlinks a')],targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean),progress=document.getElementById('readingProgress'),topBtn=document.getElementById('backTop');
-const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';topBtn.classList.toggle('show',scrollY>500)};
-addEventListener('scroll',update,{passive:true});update();
-if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}})},{rootMargin:'-22% 0px -65% 0px'});targets.forEach(t=>io.observe(t));}
-topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+(()=> {
+ const groups={
+  home:{title:'Crew Quarters',eyebrow:'WELCOME ABOARD · ORBITAL STATION 07',copy:'Meet the crew, then choose a destination from the station map.',ids:['about'],label:'HOME'},
+  'science-lab':{title:'Science Lab',eyebrow:'01 · DISCOVERY DECK',copy:'Research interests, scientific questions and the ideas currently shaping my learning.',ids:['research','notebook'],label:'SCIENCE LAB'},
+  'engineering-bay':{title:'Engineering Bay',eyebrow:'02 · BUILD & EXPERIMENT',copy:'Digital projects, technical tools and an evolving interdisciplinary skill set.',ids:['projects','skills'],label:'ENGINEERING BAY'},
+  'academy-deck':{title:'Academy Deck',eyebrow:'03 · LEARNING ARCHIVE',copy:'Education, professional credentials, training and language learning.',ids:['education','credentials','learning','languages'],label:'ACADEMY DECK'},
+  'mission-control':{title:'Mission Control',eyebrow:'04 · EXPERIENCE & METHOD',copy:'Professional experience, published work and the principles behind my process.',ids:['experience','publication','approach'],label:'MISSION CONTROL'},
+  observatory:{title:'Observatory',eyebrow:'05 · LIFE BEYOND THE LAB',copy:'Creative pursuits, stories on the bookshelf and moments from my personal orbit.',ids:['beyond','bookshelf','album'],label:'OBSERVATORY'},
+  'docking-port':{title:'Docking Port',eyebrow:'06 · OPEN CHANNEL',copy:'For conversations around biomedical engineering, research, MedTech and creative technology.',ids:['contact'],label:'DOCKING PORT'}
+ };
+ const order=Object.keys(groups), params=new URLSearchParams(location.search);
+ const requested=params.get('deck')||'home', active=groups[requested]?requested:'home';
+ const allSections=[...document.querySelectorAll('main section[data-sector]')];
+ const config=groups[active], index=order.indexOf(active);
+ const routeForId=id=>order.find(key=>groups[key].ids.includes(id))||'home';
+ const urlFor=(key,hash='')=>key==='home'?(hash?'#'+hash:location.pathname):(location.pathname+'?deck='+key+(hash?'#'+hash:''));
+ document.body.classList.toggle('deck-mode',active!=='home');
+ document.title=(active==='home'?'SUDHA. STUDIO':config.title+' — SUDHA. STUDIO');
+ document.getElementById('deckPageEyebrow').textContent=config.eyebrow;
+ document.getElementById('deckPageTitle').textContent=config.title;
+ document.getElementById('deckPageCopy').textContent=config.copy;
+ allSections.forEach(section=>section.classList.toggle('deck-visible',config.ids.includes(section.id)));
+ const controls=document.createElement('div');controls.className='deck-page-controls';
+ const prev=order[index-1],next=order[index+1];
+ controls.innerHTML='<a href="'+(prev?urlFor(prev):urlFor('home'))+'">← '+(prev?groups[prev].title:'STATION MAP')+'</a><a class="primary" href="'+(next?urlFor(next):urlFor('home'))+'">'+(next?groups[next].title:'RETURN TO MAP')+' →</a>';
+ document.querySelector('main').appendChild(controls);
+ const nav=document.querySelector('.site-nav .navlinks');
+ nav.innerHTML='<a href="'+urlFor('home')+'" '+(active==='home'?'aria-current="page"':'')+'>Station map</a>'+order.slice(1).map(key=>'<a href="'+urlFor(key)+'" '+(active===key?'aria-current="page"':'')+'>'+groups[key].title+'</a>').join('');
+ document.querySelector('.brand')?.setAttribute('href',urlFor('home'));
+ const hud=document.querySelector('.station-hud .hud-right');
+ if(hud)hud.innerHTML='<span>SECTOR 07 · '+config.label+'</span><strong>CREW MEMBER: SUDHA</strong>';
+ const progress=document.getElementById('readingProgress'),topBtn=document.getElementById('backTop');
+ if(progress)progress.style.width='0%';if(topBtn)topBtn.style.display='none';
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  const id=a.getAttribute('href').slice(1);if(!id)return;
+  const destination=routeForId(id);if(destination!==active)a.setAttribute('href',urlFor(destination,id));
+ });
+ const jump=()=>{if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target&&target.classList.contains('deck-visible'))target.scrollIntoView({block:'start'});}};
+ jump();
+ document.addEventListener('click',event=>{
+  const a=event.target.closest('a');if(!a)return;
+  const href=a.getAttribute('href');if(!href)return;
+  if(href.startsWith('#')){
+   const id=href.slice(1),destination=routeForId(id);
+   if(destination!==active){event.preventDefault();location.href=urlFor(destination,id);}
+  }
+ });
 })();
-</script></body></html>
+</script></body></html></html>
