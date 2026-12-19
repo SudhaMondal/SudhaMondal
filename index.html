@@ -1300,6 +1300,36 @@ body .tag,body .language-pill{background:#e5e5d5!important;border:1px solid #526
  body .card:hover,body .notebook-card:hover,body .album-card:hover{transform:none}
 }
 </style>
+
+<style id="jamini-roy-durga-wall-art">
+/* Replace the desk plant with a framed museum painting on the wall. */
+body .scene-plant{display:none!important}
+body .scene-durga-art{
+ position:absolute;z-index:4;left:4%;top:9%;width:clamp(72px,12%,104px);
+ display:flex;flex-direction:column;align-items:stretch;gap:4px;
+ padding:5px 5px 7px;background:#e9d8b5;
+ border:3px solid #4a382d;border-radius:1px;
+ box-shadow:3px 4px 0 #293b3560,6px 7px 0 #668e8828;
+ transform:rotate(-1.5deg);text-decoration:none;
+}
+body .scene-durga-art:before{
+ content:"";position:absolute;inset:2px;pointer-events:none;
+ border:1px solid #b68b50;z-index:1;
+}
+body .scene-durga-art img{
+ display:block;width:100%;aspect-ratio:4/5;object-fit:cover;
+ object-position:center;background:#a58b53;
+ border:1px solid #6a4c31;filter:saturate(.78) contrast(1.04);
+}
+body .scene-durga-art span{
+ display:block;text-align:center;color:#45372d;
+ font:900 clamp(5px,.72vw,7px)/1.2 'IBM Plex Mono',monospace;
+ letter-spacing:.04em;white-space:nowrap;
+}
+body .scene-durga-art:hover{transform:rotate(0) translateY(-2px);box-shadow:4px 6px 0 #293b3560,7px 9px 0 #668e8828}
+body .scene-durga-art:focus-visible{outline:3px solid #d3a45f;outline-offset:4px}
+@media(max-width:520px){body .scene-durga-art{width:clamp(58px,13%,78px);left:3%;top:8%}}
+</style>
 </head><body id="top" class="journey-locked"><div class="journey-intro" id="rideIntro" role="dialog" aria-modal="true" aria-label="Welcome to Sudha portfolio"><div class="ride-orbit" aria-hidden="true"></div><span class="ride-spark one" aria-hidden="true">✳</span><span class="ride-spark two" aria-hidden="true">✦</span><span class="ride-spark three" aria-hidden="true">✧</span><div class="ride-intro-content"><div class="ride-intro-mark">SUDHA. STUDIO · AN INTERACTIVE PORTFOLIO</div><h1 class="ride-intro-title">Ready for<br><span>the ride?</span></h1><p class="ride-intro-copy">A little journey through biomedical engineering, ideas, experiments and the things I love making. Pick a direction, follow your curiosity.</p><button class="start-ride-button" id="startRide" type="button">START RIDE <span aria-hidden="true">↗</span></button><div class="journey-scroll-hint">SCROLL TO EXPLORE</div></div></div><div class="reading-progress" id="readingProgress"></div><div class="studio-atmosphere" aria-hidden="true"><span class="studio-petal petal-a"></span><span class="studio-petal petal-b"></span><span class="studio-petal petal-c"></span><span class="studio-petal petal-d"></span><span class="studio-petal petal-e"></span></div><div class="wrap"><div class="station-hud"><span><i class="hud-dot"></i>STATION ONLINE · ALL DECKS CONNECTED</span><span class="hud-right"><span>SECTOR EARTH ORBIT</span><strong>CREW MEMBER: SUDHA</strong></span></div><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="#top">SUDHA<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#beyond">Creative</a><a href="#bookshelf">Bookshelf</a><a href="#contact">Contact</a></div></nav><div class="journey-rail" aria-label="Journey progress"><a href="#about" aria-label="about"><span>about</span></a><a href="#research" aria-label="research"><span>research</span></a><a href="#notebook" aria-label="notebook"><span>notebook</span></a><a href="#projects" aria-label="projects"><span>projects</span></a><a href="#education" aria-label="education"><span>education</span></a><a href="#credentials" aria-label="credentials"><span>credentials</span></a><a href="#skills" aria-label="skills"><span>skills</span></a><a href="#learning" aria-label="learning"><span>learning</span></a><a href="#languages" aria-label="languages"><span>languages</span></a><a href="#experience" aria-label="experience"><span>experience</span></a><a href="#publication" aria-label="publication"><span>publication</span></a><a href="#approach" aria-label="approach"><span>approach</span></a><a href="#beyond" aria-label="beyond"><span>beyond</span></a><a href="#bookshelf" aria-label="bookshelf"><span>bookshelf</span></a><a href="#album" aria-label="album"><span>album</span></a><a href="#contact" aria-label="contact"><span>contact</span></a></div><main class="station-main"><header class="hub-hero retro-hero">
   <div class="retro-hero-copy">
     <div class="hub-label">✦ PERSONAL PORTFOLIO · EARTH ORBIT STATION 07</div>
@@ -1311,7 +1341,7 @@ body .tag,body .language-pill{background:#e5e5d5!important;border:1px solid #526
   </div>
   <div class="anime-scene" aria-label="Interactive retro anime-inspired desk illustration with clickable portfolio objects.">
     <div class="scene-window"><button type="button" class="window-star" aria-label="Switch to daytime" title="Switch between moonlight and sunlight">☾</button><span class="window-cloud"></span></div>
-    <div class="scene-plant"><i></i><i></i><i></i><b></b></div>
+    <a class="scene-durga-art" href="https://ngmaindia.gov.in/virtual-tour-of-modern-art-1.asp" target="_blank" rel="noopener noreferrer" aria-label="View Jamini Roy’s Queen on Tiger, depicting Goddess Durga, in the National Gallery of Modern Art collection"><img src="https://ngmaindia.gov.in/images/virtual-tour/jamini-roys/epic-myth/3146.jpg" alt="Jamini Roy’s Queen on Tiger, depicting Goddess Durga seated on a tiger, from the National Gallery of Modern Art collection"><span>JAMINI ROY · DURGA</span></a>
     <div class="scene-lamp"><i></i><b></b></div>
     
     <div class="scene-person"><div class="hair-back"></div><div class="person-neck"></div><div class="person-face"><i class="eye"></i><i class="blush"></i></div><div class="hair-fringe"></div><div class="person-body"></div><div class="person-arm"></div></div>
