@@ -1524,6 +1524,17 @@ body .site-footer,body .back-top,body .reading-progress{display:none!important}
    const id=a.getAttribute('href').slice(1),idx=slides.findIndex(s=>s.id===id);
    if(idx>=0){e.preventDefault();show(idx);}
  }));
+
+ // Capture navigation before legacy handlers can call scrollIntoView().
+ document.addEventListener('click',e=>{
+   const link=e.target.closest('a[href^="#"]');
+   const desk=e.target.closest('[data-desk-target]');
+   const hash=link?.getAttribute('href') || desk?.dataset.deskTarget;
+   if(!hash||!hash.startsWith('#'))return;
+   const idx=slides.findIndex(s=>s.id===hash.slice(1));
+   if(idx<0)return;
+   e.preventDefault();e.stopImmediatePropagation();show(idx);
+ },true);
  const deskTargets=document.querySelectorAll('[data-desk-target]');
  deskTargets.forEach(el=>el.addEventListener('click',e=>{const id=el.dataset.deskTarget?.slice(1),idx=slides.findIndex(s=>s.id===id);if(idx>=0){e.preventDefault();e.stopImmediatePropagation();show(idx);}},true));
  const resize=()=>{const current=slides[active];if(current)fitSlide(current);};
