@@ -865,6 +865,28 @@ main section[data-sector="DOCKING PORT · CONNECT"]{background:radial-gradient(e
 @media(max-width:760px){main section[data-sector]{margin:24px 0;padding:24px 16px;border-radius:19px}main section[data-sector]:before{font-size:.55rem;letter-spacing:.11em;margin-bottom:18px}#currentModule{display:none}}
 @media(prefers-reduced-motion:reduce){.scene-enter{animation:none}}
 
+  
+/* data-interactive-ride-v2 — tactile, scroll-led portfolio interactions */
+[data-interactive-ride-v2] .ride-console{position:fixed;z-index:85;right:22px;bottom:22px;display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #ffffff36;border-radius:18px;background:#111a31eF;color:#f4f6ff;box-shadow:0 14px 38px #03081755;backdrop-filter:blur(16px);font:600 11px 'DM Sans',sans-serif}
+[data-interactive-ride-v2] .ride-console button{width:34px;height:34px;border:1px solid #ffffff30;border-radius:11px;background:#ffffff10;color:inherit;cursor:pointer;font-size:15px;transition:transform .18s,background .18s}
+[data-interactive-ride-v2] .ride-console button:hover{transform:translateY(-2px);background:#ffffff25}
+[data-interactive-ride-v2] .ride-console button:focus-visible{outline:2px solid #ffe28a;outline-offset:3px}
+[data-interactive-ride-v2] .ride-console .ride-readout{min-width:112px;padding:0 5px}
+[data-interactive-ride-v2] .ride-readout strong{display:block;color:#ffe28a;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+[data-interactive-ride-v2] .ride-readout span{display:block;color:#c3d2ef;font-size:10px;margin-top:2px}
+[data-interactive-ride-v2] .ride-meter{height:3px;width:100%;margin-top:6px;border-radius:9px;background:#ffffff22;overflow:hidden}
+[data-interactive-ride-v2] .ride-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff8d65,#ffe28a,#9be6df);transition:width .25s}
+[data-interactive-ride-v2] .ride-console .ride-replay{font-size:12px}
+[data-interactive-ride-v2] .card,[data-interactive-ride-v2] .notebook-card,[data-interactive-ride-v2] .album-card,[data-interactive-ride-v2] .timeline-item,[data-interactive-ride-v2] .approach-step{transform-style:preserve-3d;will-change:transform}
+[data-interactive-ride-v2] .card:after,[data-interactive-ride-v2] .notebook-card:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(360px circle at var(--pointer-x,50%) var(--pointer-y,50%),#ffffff35,transparent 45%);transition:opacity .2s}
+[data-interactive-ride-v2] .card:hover:after,[data-interactive-ride-v2] .notebook-card:hover:before{opacity:1}
+[data-interactive-ride-v2] .journey-intro .ride-orbit{transform:translate3d(var(--intro-x,0),var(--intro-y,0),0)}
+[data-interactive-ride-v2] .station-hud{position:relative;overflow:hidden}
+[data-interactive-ride-v2] .station-hud:after{content:"";position:absolute;left:-35%;top:0;width:24%;height:100%;background:linear-gradient(90deg,transparent,#ffffff12,transparent);transform:skewX(-22deg);animation:hudSweep 7s ease-in-out infinite}
+@keyframes hudSweep{0%,45%{left:-35%}75%,100%{left:125%}}
+@media(max-width:600px){[data-interactive-ride-v2] .ride-console{right:10px;bottom:10px;gap:5px;padding:7px}[data-interactive-ride-v2] .ride-console .ride-readout{min-width:86px}[data-interactive-ride-v2] .ride-console button{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){[data-interactive-ride-v2] .ride-console *,[data-interactive-ride-v2] .station-hud:after{animation:none!important;transition:none!important}}
+
   </style>
 <title>SUDHA. STUDIO — Orbital Station 07</title><style>
 body{min-height:100vh;background:radial-gradient(ellipse at 18% 8%,#58458a55,transparent 38rem),radial-gradient(ellipse at 88% 45%,#247b8c38,transparent 34rem),linear-gradient(145deg,#080d22,#101a35 60%,#111328);color:#f2f3ff}
@@ -1179,4 +1201,43 @@ main section[data-sector]>.section-head,main section[data-sector]>.about,main se
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.hash);if(target){e.preventDefault();if(intro&&!intro.hidden)startRide();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.hash);}}));
  document.querySelector('.brand')?.setAttribute('href','#top');
 })();
-</script></body></html>
+</script>
+<script data-interactive-ride-v2>
+(()=> {
+ const root=document.documentElement;
+ root.setAttribute('data-interactive-ride-v2','');
+ const sections=[...document.querySelectorAll('main section[data-sector]')];
+ if(!sections.length)return;
+ const consoleDock=document.createElement('nav');
+ consoleDock.className='ride-console';
+ consoleDock.setAttribute('aria-label','Journey controls');
+ consoleDock.innerHTML='<button type="button" class="ride-prev" aria-label="Previous section" title="Previous section">↑</button><div class="ride-readout" aria-live="polite"><strong>01 / '+String(sections.length).padStart(2,'0')+'</strong><span>Journey starting</span><div class="ride-meter"><i></i></div></div><button type="button" class="ride-next" aria-label="Next section" title="Next section">↓</button><button type="button" class="ride-replay" aria-label="Replay intro" title="Replay intro">↺</button>';
+ document.body.appendChild(consoleDock);
+ const readout=consoleDock.querySelector('.ride-readout');
+ const meter=consoleDock.querySelector('.ride-meter i');
+ let active=0,raf=0;
+ const go=(index)=>{const i=Math.max(0,Math.min(sections.length-1,index));sections[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
+ consoleDock.querySelector('.ride-prev').addEventListener('click',()=>go(active-1));
+ consoleDock.querySelector('.ride-next').addEventListener('click',()=>go(active+1));
+ consoleDock.querySelector('.ride-replay').addEventListener('click',()=>{const intro=document.getElementById('rideIntro');if(intro){intro.hidden=false;requestAnimationFrame(()=>{intro.classList.remove('dismissed');document.body.classList.add('journey-locked');});}});
+ const update=()=>{raf=0;let best=Infinity;sections.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top-Math.max(80,innerHeight*.22));if(d<best){best=d;active=i;}});const s=sections[active];readout.querySelector('strong').textContent=String(active+1).padStart(2,'0')+' / '+String(sections.length).padStart(2,'0');readout.querySelector('span').textContent=(s.dataset.sector||s.querySelector('h2')?.textContent||'Explore').replace(/[·]/g,'·').slice(0,30);meter.style.width=((active+1)/sections.length*100)+'%';};
+ const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update);};addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);update();
+ // Pointer-reactive depth on cards, with touch and reduced-motion fallbacks.
+ const canTilt=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(canTilt){document.querySelectorAll('.card,.notebook-card,.album-card,.timeline-item,.approach-step').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--pointer-x',(x*100)+'%');el.style.setProperty('--pointer-y',(y*100)+'%');const tiltX=(.5-y)*5,tiltY=(x-.5)*6;el.style.transform='perspective(900px) rotateX('+tiltX+'deg) rotateY('+tiltY+'deg) translateY(-3px)';});
+  el.addEventListener('pointerleave',()=>{el.style.transform='';});
+ });}
+ const intro=document.getElementById('rideIntro');
+ if(intro&&canTilt){intro.addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*22,y=(e.clientY/innerHeight-.5)*22;intro.style.setProperty('--intro-x',x+'px');intro.style.setProperty('--intro-y',y+'px');});}
+ // The hero illustration drifts gently with the scroll position.
+ const hero=document.querySelector('.hero,.hub-hero');
+ let scrollFrame=0;
+ addEventListener('scroll',()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;if(!hero)return;const y=Math.min(90,scrollY*.12);hero.style.setProperty('--journey-drift',y+'px');});},{passive:true});
+ if(hero){hero.style.setProperty('position','relative');const style=document.createElement('style');style.textContent='[data-interactive-ride-v2] .hero .portrait,[data-interactive-ride-v2] .hub-hero .portrait{transform:translate3d(0,calc(var(--journey-drift,0px)*-.28),0);transition:transform .12s linear}';document.head.appendChild(style);}
+ // Keep the controls out of the way of text fields and dialogs.
+ document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select,[contenteditable=true]'))consoleDock.style.opacity='.22';});
+ document.addEventListener('focusout',()=>consoleDock.style.opacity='1');
+})();
+</script>
+</body></html>
