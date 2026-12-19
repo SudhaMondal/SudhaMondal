@@ -1014,8 +1014,8 @@ main section[data-sector]:before{border:1px solid #c7a4a4!important;border-radiu
 .deck-page-controls a.primary{background:#e8d4d5;border-color:#c79aa4;color:#6c4658}
 body.deck-mode .hub-hero,body.deck-mode .deck-directory{display:none!important}
 body.deck-mode .deck-page-heading,body.deck-mode .deck-page-controls{display:flex}
-body.deck-mode main section[data-sector]{display:none!important}
-body.deck-mode main section[data-sector].deck-visible{display:block!important;animation:deckArrive .35s ease both}
+main section[data-sector]{display:none!important}
+main section[data-sector].deck-visible{display:block!important;animation:deckArrive .35s ease both}
 body.deck-mode .site-nav .navlinks{flex-wrap:nowrap;overflow-x:auto;max-width:75vw}
 body.deck-mode .back-top{display:none!important}
 @keyframes deckArrive{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -1152,7 +1152,7 @@ body.deck-mode .back-top{display:none!important}
  const allSections=[...document.querySelectorAll('main section[data-sector]')];
  const config=groups[active], index=order.indexOf(active);
  const routeForId=id=>order.find(key=>groups[key].ids.includes(id))||'home';
- const urlFor=(key,hash='')=>key==='home'?(hash?'#'+hash:location.pathname):(location.pathname+'?deck='+key+(hash?'#'+hash:''));
+ const urlFor=(key,hash='')=>key==='home'?(hash?location.pathname+'?deck=home#'+hash:location.pathname):(location.pathname+'?deck='+key+(hash?'#'+hash:''));
  document.body.classList.toggle('deck-mode',active!=='home');
  document.title=(active==='home'?'SUDHA. STUDIO':config.title+' — SUDHA. STUDIO');
  document.getElementById('deckPageEyebrow').textContent=config.eyebrow;
