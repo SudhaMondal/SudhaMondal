@@ -1465,7 +1465,7 @@ body .station-arrow{position:fixed;z-index:200;top:50%;transform:translateY(-50%
 body .station-arrow:hover{transform:translateY(-50%) scale(1.06)}
 body .station-arrow:disabled{opacity:.28;cursor:default}
 body .station-arrow-prev{left:8px}body .station-arrow-next{right:8px}
-body .station-count{position:fixed;z-index:200;left:50%;bottom:7px;transform:translateX(-50%);padding:5px 12px;border:1px solid #b9ad92;border-radius:99px;background:#f8f2e4ef;color:#40594b;font-size:10px;font-weight:1000;letter-spacing:.12em;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+
 body .music-player{position:fixed!important;z-index:260!important;right:12px!important;top:8px!important;left:auto!important;bottom:auto!important;width:min(290px,30vw);max-width:calc(100vw - 24px);font-weight:900!important}
 body .music-title{font-weight:1000!important;letter-spacing:.08em}
 body .music-player *{font-weight:900!important}
@@ -1487,7 +1487,7 @@ body .site-footer,body .back-top,body .reading-progress{display:none!important}
  body .station-arrow-prev{left:2px}body .station-arrow-next{right:2px}
  body .music-player{right:4px!important;top:4px!important;left:auto!important;bottom:auto!important;width:min(205px,54vw);max-width:calc(100vw - 12px);transform:scale(.78);transform-origin:right top}
  
- body .station-count{bottom:5px;font-size:9px}
+ 
 }
 @media(prefers-reduced-motion:reduce){body .station-track{transition:none!important}body .station-track .station-arrival{animation:none!important}body .station-arrow{transition:none!important}}
 
@@ -1534,10 +1534,10 @@ body .site-nav .navlinks>.music-player .music-volume{width:34px!important;flex:0
    slide.dataset.page=String(i);
  });
  let active=0,audio=null;
- const prev=document.createElement('button'),next=document.createElement('button'),count=document.createElement('div');
+ const prev=document.createElement('button'),next=document.createElement('button');
  prev.className='station-arrow station-arrow-prev';prev.type='button';prev.textContent='←';prev.setAttribute('aria-label','Previous station');
  next.className='station-arrow station-arrow-next';next.type='button';next.textContent='→';next.setAttribute('aria-label','Next station');
- count.className='station-count';count.setAttribute('aria-live','polite');document.body.append(prev,next,count);
+ document.body.append(prev,next);
  const fitSlide=slide=>{
    const inner=slide.querySelector('.page-fit');if(!inner)return;
    const box=slide.getBoundingClientRect();
@@ -1571,8 +1571,7 @@ body .site-nav .navlinks>.music-player .music-volume{width:34px!important;flex:0
      if(on){s.classList.remove('station-arrival');void s.offsetWidth;s.classList.add('station-arrival');}
    });
    prev.disabled=active===0;next.disabled=active===slides.length-1;
-   const s=slides[active],name=(s.dataset.sector||s.querySelector('h1,h2')?.textContent||'HOME').replace(/\s+/g,' ').trim();
-   count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+'  ·  '+name;
+   const s=slides[active];
    document.querySelectorAll('.site-nav .navlinks a,.journey-rail a').forEach(a=>a.classList.toggle('active',a.hash==='#'+s.id));
    if(updateHash&&s.id)history.replaceState(null,'','#'+s.id);
    requestAnimationFrame(()=>fitSlide(s));
