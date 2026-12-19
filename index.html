@@ -1622,6 +1622,28 @@ body .music-player .music-toggle{
 body .station-track .quote{color:#40584e!important;border-color:#c87956!important}
 @media(prefers-reduced-motion:reduce){body:after{display:none}}
 </style>
+<style id="portfolio-readable-fit">
+body .station-track .page-fit{box-sizing:border-box;max-width:100%;overflow:visible!important;transform-origin:center center}
+body .station-track .page-fit>*{min-width:0;max-width:100%;box-sizing:border-box}
+body .station-track .page-fit img,body .station-track .page-fit svg,body .station-track .page-fit video{max-width:100%;height:auto;object-fit:contain}
+body .station-track .page-fit h1{font-size:clamp(1.45rem,4.2vw,4.4rem)!important;line-height:1.02!important;overflow-wrap:anywhere}
+body .station-track .page-fit h2{font-size:clamp(1.15rem,2.7vw,2.7rem)!important;line-height:1.08!important;overflow-wrap:anywhere}
+body .station-track .page-fit h3{font-size:clamp(.92rem,1.55vw,1.45rem)!important;line-height:1.12!important;overflow-wrap:anywhere}
+body .station-track .page-fit p,body .station-track .page-fit li,body .station-track .page-fit label,body .station-track .page-fit a{font-size:clamp(10px,.92vw,15px)!important;line-height:1.35!important;overflow-wrap:anywhere}
+body .station-track .page-fit .retro-kicker,body .station-track .page-fit .eyebrow,body .station-track .page-fit .hub-label{font-size:clamp(9px,.8vw,12px)!important;line-height:1.3!important}
+@media(max-width:760px){
+ body .station-track .page-fit h1{font-size:clamp(1.25rem,6vw,2.25rem)!important}
+ body .station-track .page-fit h2{font-size:clamp(1.05rem,4.4vw,1.8rem)!important}
+ body .station-track .page-fit h3{font-size:clamp(.9rem,3.4vw,1.25rem)!important}
+ body .station-track .page-fit p,body .station-track .page-fit li,body .station-track .page-fit label,body .station-track .page-fit a{font-size:clamp(9px,2.65vw,12px)!important;line-height:1.28!important}
+ body .station-track .page-fit .card,body .station-track .page-fit .notebook-card,body .station-track .page-fit .timeline-item,body .station-track .page-fit .skill-group,body .station-track .page-fit .credential,body .station-track .page-fit .approach-step,body .station-track .page-fit .practice-item,body .station-track .page-fit .album-card{padding:clamp(6px,1.5vw,12px)!important}
+}
+@media(max-height:620px) and (min-width:761px){
+ body .station-track>.hub-hero,body .station-track>section[data-sector]{padding:8px!important}
+ body .station-track .page-fit h1{font-size:clamp(1.3rem,3vw,2.6rem)!important}
+ body .station-track .page-fit p,body .station-track .page-fit li{font-size:11px!important;line-height:1.22!important}
+}
+</style>
 <script id="portfolio-horizontal-stations">
 (()=> {
  const main=document.querySelector('.station-main');
@@ -1644,12 +1666,16 @@ body .station-track .quote{color:#40584e!important;border-color:#c87956!importan
  document.body.append(prev,next);
  const fitSlide=slide=>{
    const inner=slide.querySelector('.page-fit');if(!inner)return;
-   const box=slide.getBoundingClientRect();
-   inner.style.transform='none';
-   const w=Math.max(inner.scrollWidth,inner.getBoundingClientRect().width);
-   const h=Math.max(inner.scrollHeight,inner.getBoundingClientRect().height);
-   const scale=Math.min(1,(box.width-24)/Math.max(1,w),(box.height-24)/Math.max(1,h));
-   inner.style.transform='scale('+Math.max(.42,scale)+')';
+   const box=slide.getBoundingClientRect();inner.style.transform='none';
+   const base=inner.getBoundingClientRect();
+   let left=base.left,top=base.top,right=Math.max(base.right,base.left+inner.scrollWidth),bottom=Math.max(base.bottom,base.top+inner.scrollHeight);
+   inner.querySelectorAll('*').forEach(node=>{
+     if(!node.getClientRects().length)return;
+     const r=node.getBoundingClientRect();left=Math.min(left,r.left);top=Math.min(top,r.top);right=Math.max(right,r.right);bottom=Math.max(bottom,r.bottom);
+   });
+   const contentW=Math.max(1,right-left),contentH=Math.max(1,bottom-top);
+   const scale=Math.min(1,Math.max(1,box.width-42)/contentW,Math.max(1,box.height-36)/contentH);
+   inner.style.transform='scale('+Math.max(.2,scale)+')';
  };
  const fitAll=()=>slides.forEach(fitSlide);
  function arrivalSound(index){
