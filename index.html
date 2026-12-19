@@ -1321,10 +1321,19 @@ body .scene-durga-art img{
  object-position:center;background:#a58b53;
  border:1px solid #6a4c31;filter:saturate(.78) contrast(1.04);
 }
-body .scene-durga-art span{
- display:block;text-align:center;color:#45372d;
- font:900 clamp(5px,.72vw,7px)/1.2 'IBM Plex Mono',monospace;
- letter-spacing:.04em;white-space:nowrap;
+body .scene-durga-art .scene-durga-caption{
+ position:absolute;z-index:2;left:9px;right:9px;bottom:11px;
+ display:flex;flex-direction:column;align-items:center;gap:2px;
+ padding:3px 1px 2px;background:rgba(239,222,188,.94);
+ border:1px solid #725334;color:#3f3027;text-align:center;
+ font-family:'IBM Plex Mono',monospace;line-height:1.05;
+ text-shadow:none;white-space:nowrap;
+}
+body .scene-durga-art .scene-durga-caption b{
+ display:block;font-size:clamp(5px,.66vw,6.5px);font-weight:900;letter-spacing:.045em;
+}
+body .scene-durga-art .scene-durga-caption small{
+ display:block;font-size:clamp(4px,.54vw,5.5px);font-weight:900;letter-spacing:.035em;
 }
 body .scene-durga-art:hover{transform:rotate(0) translateY(-2px);box-shadow:4px 6px 0 #293b3560,7px 9px 0 #668e8828}
 body .scene-durga-art:focus-visible{outline:3px solid #d3a45f;outline-offset:4px}
@@ -1341,7 +1350,7 @@ body .scene-durga-art:focus-visible{outline:3px solid #d3a45f;outline-offset:4px
   </div>
   <div class="anime-scene" aria-label="Interactive retro anime-inspired desk illustration with clickable portfolio objects.">
     <div class="scene-window"><button type="button" class="window-star" aria-label="Switch to daytime" title="Switch between moonlight and sunlight">☾</button><span class="window-cloud"></span></div>
-    <a class="scene-durga-art" href="https://ngmaindia.gov.in/virtual-tour-of-modern-art-1.asp" target="_blank" rel="noopener noreferrer" aria-label="View Jamini Roy’s Queen on Tiger, depicting Goddess Durga, in the National Gallery of Modern Art collection"><img src="https://ngmaindia.gov.in/images/virtual-tour/jamini-roys/epic-myth/3146.jpg" alt="Jamini Roy’s Queen on Tiger, depicting Goddess Durga seated on a tiger, from the National Gallery of Modern Art collection"><span>JAMINI ROY · DURGA</span></a>
+    <a class="scene-durga-art" href="https://ngmaindia.gov.in/virtual-tour-of-modern-art-1.asp" target="_blank" rel="noopener noreferrer" aria-label="View Jamini Roy’s Queen on Tiger, depicting Goddess Durga, in the National Gallery of Modern Art collection"><img src="https://ngmaindia.gov.in/images/virtual-tour/jamini-roys/epic-myth/3146.jpg" alt="Jamini Roy’s Queen on Tiger, depicting Goddess Durga seated on a tiger, from the National Gallery of Modern Art collection"><span class="scene-durga-caption"><b>JAMINI ROY</b><small>GODDESS DURGA</small></span></a>
     <div class="scene-lamp"><i></i><b></b></div>
     
     <div class="scene-person"><div class="hair-back"></div><div class="person-neck"></div><div class="person-face"><i class="eye"></i><i class="blush"></i></div><div class="hair-fringe"></div><div class="person-body"></div><div class="person-arm"></div></div>
