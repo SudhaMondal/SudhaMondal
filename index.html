@@ -737,7 +737,82 @@
     @media(max-width:760px){.studio-petal{opacity:.36}.studio-wave-lines{height:105px}.petal-b,.petal-d{display:none}}
     @media(prefers-reduced-motion:reduce){.studio-petal,.studio-wave-lines path,.studio-audio-waveform span{animation:none!important}.studio-petal{display:none}.studio-wave-lines path{stroke-dasharray:none}}
 
-</style>
+
+    /* SPACE STATION EXPERIENCE — SUDHA. STUDIO */
+    :root{--space:#080d22;--space2:#111936;--space-glass:#172341d9;--space-line:#91b9e955;--space-glow:#8bd8f2;--space-lilac:#c4a8ff;--space-peach:#ffb9bd}
+    html{background:var(--space);scroll-padding-top:112px}
+    body{background:
+      radial-gradient(ellipse at 14% 16%,#6b4f9b38,transparent 34rem),
+      radial-gradient(ellipse at 85% 35%,#2b8cb238,transparent 32rem),
+      radial-gradient(ellipse at 50% 95%,#9a5c9a1c,transparent 40rem),
+      linear-gradient(180deg,#080d22 0%,#0c1530 48%,#10172d 100%);color:#f2f3ff}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 8% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 23% 72%,#b7d9ff 98%,transparent),radial-gradient(2px 2px at 67% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 82% 81%,#fff 98%,transparent),radial-gradient(1px 1px at 94% 37%,#b7d9ff 98%,transparent),radial-gradient(1px 1px at 48% 48%,#fff 98%,transparent);background-size:310px 280px,390px 350px,470px 420px,330px 390px,520px 360px,280px 310px}
+    .wrap{width:min(1320px,calc(100% - 56px))}
+    .station-hud{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 12px;padding:10px 15px;border:1px solid var(--space-line);border-radius:15px;background:linear-gradient(110deg,#12203bd9,#1a2342c9);box-shadow:0 0 30px #67bde51a,inset 0 1px #ffffff12;color:#b8c9e9;font:700 .65rem 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+    .station-hud strong{color:#a5f0dd}.station-hud .hud-right{display:flex;gap:16px;align-items:center}.hud-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#86f0c5;box-shadow:0 0 12px #86f0c5}
+    .nav{position:sticky;top:8px;z-index:15;margin:0;padding:13px 17px;border:1px solid #9abce64d;border-radius:17px;background:#0d1730db;backdrop-filter:blur(18px);box-shadow:0 12px 35px #02061755}
+    .brand{font-family:'Fredoka',sans-serif;color:#f2efff;font-size:1.12rem;letter-spacing:.1em}.brand span{color:#ffb9ce}
+    .navlinks{gap:clamp(8px,1.25vw,18px);font-size:.72rem;color:#b9c9e5}.navlinks a{padding:7px 9px;border:1px solid transparent;border-radius:9px}.navlinks a:hover,.navlinks a[aria-current=location]{color:#fff;background:#a7c9f21a;border-color:#9abce644}
+    .hero{position:relative;min-height:690px;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,76px);padding:84px 0 70px}
+    .hero:before{content:"ORBITAL STATION 07  /  CREW PROFILE";top:30px;right:0;color:#88a6cc;font-size:.62rem;letter-spacing:.19em}
+    .hero:after{content:"✦  ·  ✧  ·  ✦";position:absolute;left:2%;bottom:24px;color:#a6c8f0;font-size:.8rem;letter-spacing:.7em;opacity:.65}
+    .hero .eyebrow{color:#91e5dc;font-size:.68rem;letter-spacing:.22em}
+    .hero h1{font-family:'Fredoka',sans-serif;font-size:clamp(3.7rem,7.8vw,7.3rem);line-height:.96;letter-spacing:-.055em;color:#f6f4ff;text-shadow:0 7px 35px #7d8cff22}
+    .hero h1 em{background:linear-gradient(100deg,#ffb8c9,#c9b5ff 48%,#8fe4e1);background-clip:text;color:transparent}
+    .profile-display-name{font-family:'DM Sans',sans-serif;color:#c4d5f1;font-size:.8rem;letter-spacing:.15em}
+    .lead{color:#c0cce4;max-width:550px;font-size:1.03rem}
+    .btn{border-radius:12px;border-color:#8eb7df66;color:#eaf3ff;background:#162342a8}
+    .btn.primary{background:linear-gradient(110deg,#a9a1f3,#8ddbd7);color:#10172b;box-shadow:0 6px 0 #4a578a}
+    .btn:hover{box-shadow:0 9px 24px #85cce944}
+    .hero-scroll-cue{color:#8fa8ce;font-size:.62rem;letter-spacing:.2em}
+    .hero-scroll-cue .cue-line{background:linear-gradient(90deg,#88e4d8,#c4a8ff)}
+    .portrait{min-height:490px;border:1px solid #9dc9ed55;border-radius:48% 48% 22px 22px;background:linear-gradient(160deg,#8bc7e61c,#9c8fe51a 55%,#ffb9bd0c);box-shadow:inset 0 0 50px #8ac9ef0d,0 22px 70px #02061755;overflow:hidden}
+    .portrait:before{width:min(430px,88%);border-color:#8fd5ee77;box-shadow:0 0 0 13px #9abce610,0 0 0 14px #9abce633,0 0 60px #78c9f022}
+    .portrait:after{content:"";position:absolute;inset:7%;border:1px dashed #9edce65c;border-radius:50%;animation:orbitTurn 70s linear infinite;pointer-events:none}
+    .orb{width:min(360px,72%);background:radial-gradient(circle at 32% 25%,#f9d9e5 0 4%,transparent 22%),radial-gradient(circle at 68% 70%,#8ee2e0 0 3%,transparent 37%),linear-gradient(145deg,#f2b9d0 0%,#b7a6f0 48%,#4d9fb9 100%);box-shadow:inset -22px -26px 55px #111b4a66,0 0 75px #8ccff055}
+    .orb:before{border-color:#ffffff8c}.orb:after{border-color:#a9e9edaa}
+    .monogram{font-family:'Fredoka',sans-serif;color:#3a3158}
+    .float{background:#152342e8;border:1px solid #a9d4e766;border-radius:12px;color:#e5f4ff;box-shadow:0 8px 0 #070d20,0 12px 30px #02061755}
+    .float.one{top:12%;left:-3%}.float.two{right:-3%;bottom:15%}
+    .photo-picker{background:#172443;color:#f4f5ff;border-color:#8dbbe866}
+    .portfolio-ribbon{margin:0 -2vw;padding:15px 0;background:linear-gradient(90deg,#172548,#26345d 50%,#172548);border-top:1px solid #8bb8df55;border-bottom:1px solid #8bb8df55;transform:rotate(-.7deg) scale(1.015);color:#d9e9ff}
+    .ribbon-track{color:#dceaff;font-size:.76rem}.ribbon-track i{color:#91e4dd}
+    section{border-color:#8caedb2b}
+    .section-head h2,.about h2{font-family:'Fredoka',sans-serif!important;color:#f1efff!important;font-weight:500!important}
+    .section-head p,.section-intro{color:#aebed9}
+    .eyebrow{color:#91e5dc}
+    .card,.timeline-item,.skill-group,.credential,.notebook-card,.approach-step,.practice-item{background:linear-gradient(145deg,#172544e8,#111b34e8);border:1px solid #8eacd844;border-radius:16px;box-shadow:0 10px 32px #02061730}
+    .card h3,.timeline-item h3,.skill-group h3{color:#f3f1ff}.card p,.timeline-item p,.skill-group p{color:#b8c7e0}
+    .card:hover{border-color:#8ddbd7;box-shadow:0 12px 35px #80d5db20}
+    .tag,.language-pill{background:#8da9e51c;border:1px solid #a9c7ec45;color:#d6e5ff}
+    .timeline-date{color:#9fe8df}.timeline-org{color:#c9d8f2}
+    .quote{background:linear-gradient(120deg,#b9a9f01a,#8ddbd71a);border-left-color:#91e5dc;color:#e8e6ff}
+    .feature-note{color:#c4d1e8;border-color:#91e5dc}
+    footer{color:#aabbd8}
+    .back-to-top{background:#182849;color:#e8f3ff;border-color:#8bb8df66;box-shadow:0 5px 0 #080f25,0 12px 25px #02061766}
+    .music-launcher{background:linear-gradient(110deg,#b8a9f5,#91e1da);color:#11182d;border:1px solid #d5d6ff;box-shadow:0 8px 25px #02061766}
+    .vibe-player,.editor-sidebar{background:#111b34f7;color:#f2f3ff;border-color:#8caedb55}
+    .side-card{background:#ffffff09;border-color:#9bb9e044}
+    .side-input,.side-select{background:#0b1328;border-color:#91b5dc55;color:#f4f4ff}
+    .side-label,.side-note,.side-sub{color:#b5c6e0}
+    .studio-wave-lines path{stroke:#9ce5e0}
+    .studio-petal{background:#f3b7d2}
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 28px)}
+      .station-hud{font-size:.55rem;letter-spacing:.08em;padding:9px 10px}
+      .station-hud .hud-right{gap:8px}
+      .nav{top:4px;padding:10px;border-radius:13px}.navlinks{gap:3px}.navlinks a{padding:5px 6px;font-size:.66rem}
+      .hero{min-height:auto;padding:68px 0 50px;grid-template-columns:1fr;gap:28px}
+      .hero:before{top:18px;font-size:.5rem;letter-spacing:.1em}
+      .hero:after{display:none}
+      .portrait{min-height:360px;border-radius:44% 44% 18px 18px}
+      .portrait:before{width:270px}
+      .float.one{left:2%}.float.two{right:2%}
+      .portfolio-ribbon{margin-left:-16px;margin-right:-16px}
+    }
+    @media(max-width:430px){.station-hud{align-items:flex-start}.station-hud .hud-right span:last-child{display:none}.hero h1{font-size:clamp(3.3rem,15vw,4.3rem)}.portrait{min-height:315px}}
+    @media(prefers-reduced-motion:reduce){.portrait:after{animation:none!important}}
+\n  </style>
 </head>
 <body>
   <div class="studio-atmosphere" aria-hidden="true">
@@ -774,11 +849,11 @@
     <nav class="nav" aria-label="Main navigation"><a class="brand" href="#top">SUDHA<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#notebook">Research notebook</a><a href="#album">Album</a><a href="#learning">Learning & affiliations</a><a href="#contact">Contact</a></div></nav>
     <main id="top">
       <header class="hero">
-        <div><div class="profile-display-name" id="heroProfileName">Sudha Mondal</div><div class="eyebrow" id="heroRole">Biomedical Engineering Student · Research & Technology</div><h1>Curious about<br><em>life, systems</em><br>& possibility<span class="hero-period">.</span></h1><p class="lead" id="heroIntro">I am Sudha Mondal — a biomedical engineering student drawn to the meeting point of human biology, engineering precision and imaginative design.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work ↗</a><a class="btn" href="https://github.com/SudhaMondal">GitHub profile</a></div><a class="hero-scroll-cue" href="#about"><span class="cue-line"></span><span>SCROLL TO EXPLORE</span><span>↓</span></a></div>
-        <div class="portrait" aria-label="Profile photo area"><div class="orb"><span class="monogram" id="photoFallback" aria-hidden="true"></span><img class="profile-photo" id="profilePhoto" alt="Sudha Mondal profile photo"></div><div class="float one">🫀 Engineering hearts</div><div class="float two">🌸 Creating with curiosity</div></div>
+        <div><div class="profile-display-name" id="heroProfileName">Sudha Mondal</div><div class="eyebrow" id="heroRole">Biomedical Engineering Student · Research & Technology</div><h1>A little<br><em>space to</em><br>explore<span class="hero-period">.</span></h1><p class="lead" id="heroIntro">I am Sudha Mondal — a biomedical engineering student drawn to the meeting point of human biology, engineering precision and imaginative design.</p><div class="actions"><a class="btn primary" href="#projects">Enter the station ↗</a><a class="btn" href="https://github.com/SudhaMondal">GitHub profile</a></div><a class="hero-scroll-cue" href="#about"><span class="cue-line"></span><span>BEGIN YOUR TOUR</span><span>↓</span></a></div>
+        <div class="portrait" aria-label="Profile photo area"><div class="orb"><span class="monogram" id="photoFallback" aria-hidden="true"></span><img class="profile-photo" id="profilePhoto" alt="Sudha Mondal profile photo"></div><div class="float one">🛰️ Biomedical explorer</div><div class="float two">✦ Collecting possibilities</div></div>
       </header>
-      <div class="portfolio-ribbon" aria-label="Areas of curiosity"><div class="ribbon-track"><span>BIOMEDICAL ENGINEERING</span><i>✳</i><span>CREATIVE TECHNOLOGY</span><i>✳</i><span>RESEARCH & DISCOVERY</span><i>✳</i><span>ART & STORYTELLING</span><i>✳</i><span>BIOMEDICAL ENGINEERING</span><i>✳</i><span>CREATIVE TECHNOLOGY</span><i>✳</i><span>RESEARCH & DISCOVERY</span><i>✳</i><span>ART & STORYTELLING</span><i>✳</i></div></div>
-      <section id="about"><div class="about"><div><div class="eyebrow">Profile</div><h2 style="font-family:'Playfair Display',serif;font-size:2.7rem;line-height:1.15;margin:12px 0">Science, systems & human stories.</h2><p class="feature-note">Biomedical engineering student · interdisciplinary researcher-in-training · builder · communicator.</p></div><div><p>I am Sudha Mondal, a B.Tech Biomedical Engineering student at Adamas University. I am drawn to ambitious questions at the intersection of biology and engineering: how artificial heart systems can support life, how the brain gives rise to cognition, and how accessible technologies can make scientific tools more useful.</p><p>Alongside my academic interests, I build digital projects, explore design and documentation, and value communication, collaboration and service. My work spans technical experiments, creative software, media experience and community involvement.</p><p>My approach is interdisciplinary: understand the problem carefully, learn the tools, make something tangible, document it clearly, and keep improving it.</p><div class="quote">“From artificial hearts to the architecture of thought — engineering tomorrow’s MedTech.”</div></div></div></section>
+      <div class="portfolio-ribbon" aria-label="Station transmissions"><div class="ribbon-track"><span>BIOMEDICAL ENGINEERING</span><i>✳</i><span>CREATIVE TECHNOLOGY</span><i>✳</i><span>RESEARCH & DISCOVERY</span><i>✳</i><span>ART & STORYTELLING</span><i>✳</i><span>BIOMEDICAL ENGINEERING</span><i>✳</i><span>CREATIVE TECHNOLOGY</span><i>✳</i><span>RESEARCH & DISCOVERY</span><i>✳</i><span>ART & STORYTELLING</span><i>✳</i></div></div>
+      <section id="about"><div class="about"><div><div class="eyebrow">Profile</div><h2 style="font-family:'Playfair Display',serif;font-size:2.7rem;line-height:1.15;margin:12px 0">A curious mind in a connected universe.</h2><p class="feature-note">Biomedical engineering student · interdisciplinary researcher-in-training · builder · communicator.</p></div><div><p>I am Sudha Mondal, a B.Tech Biomedical Engineering student at Adamas University. I am drawn to ambitious questions at the intersection of biology and engineering: how artificial heart systems can support life, how the brain gives rise to cognition, and how accessible technologies can make scientific tools more useful.</p><p>Alongside my academic interests, I build digital projects, explore design and documentation, and value communication, collaboration and service. My work spans technical experiments, creative software, media experience and community involvement.</p><p>My approach is interdisciplinary: understand the problem carefully, learn the tools, make something tangible, document it clearly, and keep improving it.</p><div class="quote">“From artificial hearts to the architecture of thought — engineering tomorrow’s MedTech.”</div></div></div></section>
       <section id="education"><div class="section-head"><div><div class="eyebrow">Academic foundation</div><h2>Education</h2></div><p>Building a foundation in biomedical science, engineering principles and interdisciplinary problem-solving.</p></div><div class="timeline">
         <article class="timeline-item"><div class="timeline-date">July 2025 — Present</div><div><h3>Bachelor of Technology (B.Tech), Biomedical Engineering</h3><div class="timeline-org"><a href="https://www.linkedin.com/school/6842222/" target="_blank" rel="noopener noreferrer">Adamas University ↗</a></div><p>Undergraduate study in biomedical engineering, exploring the intersection of engineering principles, biological systems, healthcare and medical technology.</p></div></article>
         <article class="timeline-item"><div class="timeline-date">Higher Secondary · Science</div><div><h3>Higher Secondary Certificate (HSC)</h3><div class="timeline-org"><a href="https://www.linkedin.com/school/104433949/" target="_blank" rel="noopener noreferrer">Milestone College ↗</a></div><p>Grade: <strong>A</strong></p></div></article>
