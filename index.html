@@ -1395,7 +1395,8 @@ body{background:radial-gradient(ellipse at 12% 8%,#f5e6c9 0,transparent 36rem),l
  // Tiny original lo-fi OVA loop made with Web Audio. Nothing plays until the visitor presses Play.
  const player=document.createElement('aside');player.className='music-player';player.setAttribute('aria-label','Background music player');
  player.innerHTML='<button type="button" class="music-toggle" aria-label="Play background music" title="Play / pause">▶</button><div class="music-meta"><div class="music-title">SUDHA FM · DESK RADIO</div><div class="music-subtitle" aria-live="polite">Original 90s OVA lo-fi loop · paused</div><div class="music-wave" aria-hidden="true">'+Array.from({length:16},()=>'<i></i>').join('')+'</div></div><input class="music-volume" type="range" min="0" max="1" step=".05" value=".22" aria-label="Music volume">';
- document.body.appendChild(player);
+ const navLinks=document.querySelector('.site-nav .navlinks');
+ (navLinks||document.body).appendChild(player);
  const toggle= $('.music-toggle',player),sub=$('.music-subtitle',player),volume=$('.music-volume',player);
  let ctx=null,master=null,timer=null,step=0,playing=false;
  const chords=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,392]];
@@ -1489,6 +1490,33 @@ body .site-footer,body .back-top,body .reading-progress{display:none!important}
  body .station-count{bottom:5px;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){body .station-track{transition:none!important}body .station-track .station-arrival{animation:none!important}body .station-arrow{transition:none!important}}
+
+/* Desk radio sits inline immediately after Contact in the top navigation. */
+body .site-nav .navlinks>.music-player{
+ position:relative!important;inset:auto!important;z-index:205!important;
+ display:flex!important;flex:0 0 auto!important;align-items:center;
+ width:clamp(190px,20vw,245px)!important;max-width:245px!important;
+ margin:0 0 0 8px!important;padding:5px 7px!important;gap:6px!important;
+ transform:none!important;border-radius:7px 12px!important;
+ box-shadow:2px 3px 0 #c9bea7!important;
+}
+body .site-nav .navlinks>.music-player .music-player button,
+body .site-nav .navlinks>.music-player .music-toggle{
+ flex:0 0 27px!important;width:27px!important;height:27px!important;
+}
+body .site-nav .navlinks>.music-player .music-title{font-size:8px!important;white-space:nowrap}
+body .site-nav .navlinks>.music-player .music-subtitle{display:none!important}
+body .site-nav .navlinks>.music-player .music-wave{height:8px!important;margin-top:2px!important}
+body .site-nav .navlinks>.music-player .music-volume{width:34px!important;flex:0 0 34px!important}
+@media(max-width:760px){
+ body .site-nav .navlinks>.music-player{
+  width:174px!important;max-width:174px!important;margin-left:6px!important;
+  padding:4px 5px!important;gap:4px!important;
+ }
+ body .site-nav .navlinks>.music-player .music-toggle{width:24px!important;height:24px!important;flex-basis:24px!important}
+ body .site-nav .navlinks>.music-player .music-title{font-size:7px!important}
+ body .site-nav .navlinks>.music-player .music-volume{width:26px!important;flex-basis:26px!important}
+}
 </style>
 <script id="portfolio-horizontal-stations">
 (()=> {
