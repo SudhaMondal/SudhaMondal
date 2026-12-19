@@ -1326,7 +1326,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#f5e6c9 0,transparent 36rem),l
  start?.addEventListener('click',startRide);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&intro&&!intro.hidden)startRide();});
  if(location.hash)startRide();
- sections.forEach((s,i)=>{s.dataset.index=String(i+1).padStart(2,'0')+' / '+String(sections.length).padStart(2,'0');s.classList.add('reveal-on-scroll');});
+ sections.forEach(s=>{delete s.dataset.index;s.classList.add('reveal-on-scroll');});
  const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');reveal.unobserve(e.target);}}),{threshold:.06,rootMargin:'0px 0px -30px 0px'});
  sections.forEach(s=>reveal.observe(s));
  const active=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.classList.toggle('active',a.hash==='#'+id));rail.forEach(a=>a.classList.toggle('active',a.hash==='#'+id));}}),{rootMargin:'-25% 0px -65% 0px'});
@@ -1347,16 +1347,15 @@ body{background:radial-gradient(ellipse at 12% 8%,#f5e6c9 0,transparent 36rem),l
  const consoleDock=document.createElement('nav');
  consoleDock.className='ride-console';
  consoleDock.setAttribute('aria-label','Journey controls');
- consoleDock.innerHTML='<button type="button" class="ride-prev" aria-label="Previous section" title="Previous section">↑</button><div class="ride-readout" aria-live="polite"><strong>01 / '+String(sections.length).padStart(2,'0')+'</strong><span>Journey starting</span><div class="ride-meter"><i></i></div></div><button type="button" class="ride-next" aria-label="Next section" title="Next section">↓</button><button type="button" class="ride-replay" aria-label="Replay intro" title="Replay intro">↺</button>';
+ consoleDock.innerHTML='<button type="button" class="ride-prev" aria-label="Previous section" title="Previous section">↑</button><div class="ride-meter" aria-hidden="true"><i></i></div><button type="button" class="ride-next" aria-label="Next section" title="Next section">↓</button><button type="button" class="ride-replay" aria-label="Replay intro" title="Replay intro">↺</button>';
  document.body.appendChild(consoleDock);
- const readout=consoleDock.querySelector('.ride-readout');
  const meter=consoleDock.querySelector('.ride-meter i');
  let active=0,raf=0;
  const go=(index)=>{const i=Math.max(0,Math.min(sections.length-1,index));sections[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
  consoleDock.querySelector('.ride-prev').addEventListener('click',()=>go(active-1));
  consoleDock.querySelector('.ride-next').addEventListener('click',()=>go(active+1));
  consoleDock.querySelector('.ride-replay').addEventListener('click',()=>{const intro=document.getElementById('rideIntro');if(intro){intro.hidden=false;requestAnimationFrame(()=>{intro.classList.remove('dismissed');document.body.classList.add('journey-locked');});}});
- const update=()=>{raf=0;let best=Infinity;sections.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top-Math.max(80,innerHeight*.22));if(d<best){best=d;active=i;}});const s=sections[active];readout.querySelector('strong').textContent=String(active+1).padStart(2,'0')+' / '+String(sections.length).padStart(2,'0');readout.querySelector('span').textContent=(s.dataset.sector||s.querySelector('h2')?.textContent||'Explore').replace(/[·]/g,'·').slice(0,30);meter.style.width=((active+1)/sections.length*100)+'%';};
+ const update=()=>{raf=0;let best=Infinity;sections.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top-Math.max(80,innerHeight*.22));if(d<best){best=d;active=i;}});meter.style.width=((active+1)/sections.length*100)+'%';};
  const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update);};addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);update();
  // Pointer-reactive depth on cards, with touch and reduced-motion fallbacks.
  const canTilt=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
