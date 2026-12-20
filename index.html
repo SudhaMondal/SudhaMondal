@@ -1901,4 +1901,21 @@ body .station-track .page-fit .retro-kicker,body .station-track .page-fit .eyebr
  addEventListener('resize',()=>requestAnimationFrame(fitAll),{passive:true});
 })();
 </script>
+
+<style id="warm-lettering-no-blue">
+/* Keep every visible letter in the warm 90s cel-art palette; no blue lettering. */
+body .hero h1 em,
+body .station-track h1 em,
+body .station-track h2 em,
+body .station-track h3 em,
+body .station-track .gradient-text,
+body .station-track .text-gradient{
+ background:linear-gradient(100deg,#a65f49 0%,#c87956 52%,#d9a75e 100%)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+body .section-jump a{color:#a65f49!important}
+body .reading-progress{background:linear-gradient(90deg,#a65f49,#d9a75e,#9eae8b)!important}
+</style>
+
 </body></html>
