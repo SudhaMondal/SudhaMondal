@@ -1533,7 +1533,6 @@ body.dock-arrival .orbital-console{border-color:#a65f49;box-shadow:4px 5px 0 #29
     <div class="retro-status"><i></i> SYSTEM STATUS: CURIOUS · ALWAYS LEARNING</div>
   </div>
   <div class="anime-scene" aria-label="Interactive retro anime-inspired desk illustration with clickable portfolio objects.">
-    <div class="scene-window"><span class="window-cloud"></span></div>
     <a class="scene-durga-art" href="https://ngmaindia.gov.in/virtual-tour-of-modern-art-1.asp" target="_blank" rel="noopener noreferrer" aria-label="View Jamini Roy’s Queen on Tiger, depicting Goddess Durga, in the National Gallery of Modern Art collection"><img src="https://ngmaindia.gov.in/images/virtual-tour/jamini-roys/epic-myth/3146.jpg" alt="Jamini Roy’s Queen on Tiger, depicting Goddess Durga seated on a tiger, from the National Gallery of Modern Art collection"><span class="scene-durga-caption"><b>JAMINI ROY</b><small>GODDESS DURGA</small></span></a>
     <div class="scene-lamp"><i></i><b></b></div>
     
@@ -2133,16 +2132,6 @@ body .retro-hero h1 span{
  }
  const observer=new MutationObserver(sync);slides.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));
  sync();
- const scene=document.querySelector('.anime-scene');
- if(scene){
-  const overlay=document.createElement('div');overlay.className='observation-overlay';overlay.setAttribute('aria-hidden','true');
-  overlay.innerHTML='<span class="observation-star"></span><span class="observation-craft"></span>';scene.appendChild(overlay);
-  scene.addEventListener('pointermove',e=>{
-   const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   overlay.style.setProperty('--view-x',(x*17).toFixed(1)+'px');overlay.style.setProperty('--view-y',(y*13).toFixed(1)+'px');
-  },{passive:true});
-  scene.addEventListener('pointerleave',()=>{overlay.style.setProperty('--view-x','0px');overlay.style.setProperty('--view-y','0px')},{passive:true});
- }
 })();
 </script>
 </body></html>
