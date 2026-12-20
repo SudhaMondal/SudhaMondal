@@ -2103,81 +2103,33 @@ body .retro-hero h1 span{
 
 
 
-<aside class="orbital-console" aria-label="Space station navigation console">
- <div class="orbital-console-head"><div class="orbital-console-brand"><i></i> ORBITAL STATION 07 · FLIGHT DECK</div><div class="orbital-readout" id="orbitalReadout">SYSTEMS NOMINAL · COMMAND DECK</div></div>
- <nav class="orbital-destinations" aria-label="Mission destinations">
-  <button class="orbital-destination" data-destination="about"><span>⌂</span>COMMAND</button>
-  <button class="orbital-destination" data-destination="education"><span>◉</span>MISSION</button>
-  <button class="orbital-destination" data-destination="research"><span>✳</span>RESEARCH</button>
-  <button class="orbital-destination" data-destination="projects"><span>◇</span>PROJECTS</button>
-  <button class="orbital-destination" data-destination="publication"><span>⌁</span>COMMS</button>
-  <button class="orbital-destination" data-destination="beyond"><span>✦</span>PERSONAL</button>
-  <button class="orbital-destination" data-destination="contact"><span>⇧</span>DOCKING</button>
- </nav>
- <div class="orbital-console-tools"><span class="orbital-map-status" id="orbitalMapStatus">0 / 7 DESTINATIONS VISITED</span><button class="orbital-map-toggle" id="orbitalMapToggle" type="button" aria-expanded="false">OPEN STAR MAP ↗</button></div>
-</aside>
-<section class="orbital-map" id="orbitalMap" aria-label="Station navigation map">
- <div class="orbital-map-title"><span>STATION SCHEMATIC</span><button class="orbital-map-close" id="orbitalMapClose" type="button">CLOSE ×</button></div>
- <p class="orbital-map-sub">Select a module to set your course. Visited modules are marked.</p>
- <div class="orbital-map-grid" id="orbitalMapGrid"></div>
-</section>
 <div class="orbital-flight-craft" id="orbitalFlightCraft" aria-hidden="true"></div>
-
 <script id="orbital-station-ride-controller">
-(()=> {
+(()=>{
  const main=document.querySelector('.station-main'),track=document.querySelector('.station-track');
  if(!main||!track||window.__orbitalRideV3)return;window.__orbitalRideV3=true;
  const destinations=[
-  {id:'about',name:'Command Deck',icon:'⌂'},
-  {id:'education',name:'Mission Control',icon:'◉'},
-  {id:'research',name:'Research Lab',icon:'✳'},
-  {id:'projects',name:'Project Bay',icon:'◇'},
-  {id:'publication',name:'Communications',icon:'⌁'},
-  {id:'beyond',name:'Personal Orbit',icon:'✦'},
-  {id:'contact',name:'Docking Port',icon:'⇧'}
+  {id:'about',name:'Command Deck'},
+  {id:'education',name:'Mission Control'},
+  {id:'research',name:'Research Lab'},
+  {id:'projects',name:'Project Bay'},
+  {id:'publication',name:'Communications'},
+  {id:'beyond',name:'Personal Orbit'},
+  {id:'contact',name:'Docking Port'}
  ];
- const consoleEl=document.querySelector('.orbital-console'),map=document.getElementById('orbitalMap');
- const mapGrid=document.getElementById('orbitalMapGrid'),craft=document.getElementById('orbitalFlightCraft');
- const readout=document.getElementById('orbitalReadout'),status=document.getElementById('orbitalMapStatus');
- const visited=new Set(),slides=[...track.children];
- const byId=id=>slides.findIndex(s=>s.id===id);
- const jump=id=>{const index=byId(id);if(index>=0&&typeof window.__stationNavigate==='function')window.__stationNavigate(index)};
- destinations.forEach(d=>{
-  const b=document.createElement('button');b.type='button';b.className='orbital-map-node';b.dataset.destination=d.id;
-  b.innerHTML='<b>'+d.icon+'</b>'+d.name;b.addEventListener('click',()=>jump(d.id));mapGrid.appendChild(b);
- });
- consoleEl.querySelectorAll('[data-destination]').forEach(b=>b.addEventListener('click',()=>jump(b.dataset.destination)));
- const toggle=document.getElementById('orbitalMapToggle'),close=document.getElementById('orbitalMapClose');
- const setMap=open=>{map.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'CLOSE STAR MAP ×':'OPEN STAR MAP ↗'};
- toggle.addEventListener('click',()=>setMap(!map.classList.contains('open')));close.addEventListener('click',()=>setMap(false));
- document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/input|textarea|select/i.test(e.target.tagName)){setMap(!map.classList.contains('open'))}});
+ const craft=document.getElementById('orbitalFlightCraft');
+ const slides=[...track.children],visited=new Set(),byId=id=>slides.findIndex(s=>s.id===id);
  let previous=-1,landingTimer;
  function sync(){
   const active=slides.findIndex(s=>s.classList.contains('page-active'));if(active<0)return;
   const slide=slides[active],id=slide.id||'command';
-  const destination=destinations.find(d=>d.id===id)||destinations.find(d=>byId(d.id)<=active&&byId(d.id)>=0)||destinations[0];
-  const currentId=destination.id;
-  consoleEl.querySelectorAll('.orbital-destination').forEach(b=>{
-   const on=b.dataset.destination===currentId;b.toggleAttribute('aria-current',on);
-   if(on)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');
-   b.classList.toggle('visited',visited.has(b.dataset.destination));
-  });
-  mapGrid.querySelectorAll('.orbital-map-node').forEach(b=>{
-   b.classList.toggle('visited',visited.has(b.dataset.destination));
-   b.classList.toggle('current',b.dataset.destination===currentId);
-  });
-  readout.textContent='SYSTEMS NOMINAL · '+destination.name.toUpperCase();
-  status.textContent=visited.size+' / 7 DESTINATIONS VISITED';
   if(destinations.some(d=>d.id===id))visited.add(id);
   if(active!==previous){
-   if(previous>=0){craft.classList.remove('fly');void craft.offsetWidth;craft.classList.add('fly')}
+   if(previous>=0&&craft){craft.classList.remove('fly');void craft.offsetWidth;craft.classList.add('fly')}
    document.body.classList.toggle('dock-arrival',id==='contact');
    if(id==='contact'){clearTimeout(landingTimer);landingTimer=setTimeout(()=>document.body.classList.remove('dock-arrival'),1300)}
    previous=active;
   }
-  consoleEl.querySelectorAll('.orbital-destination').forEach(b=>b.classList.toggle('visited',visited.has(b.dataset.destination)));
-  mapGrid.querySelectorAll('.orbital-map-node').forEach(b=>b.classList.toggle('visited',visited.has(b.dataset.destination)));
-  status.textContent=visited.size+' / 7 DESTINATIONS VISITED';
  }
  const observer=new MutationObserver(sync);slides.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));
  sync();
