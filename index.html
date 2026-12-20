@@ -957,7 +957,126 @@ body:after{content:none!important}.wrap{width:min(1240px,calc(100% - 64px));posi
 @media(max-width:650px){.wrap{width:calc(100% - 26px)}.station-hud{font-size:.56rem!important;padding:10px 5px!important}.site-nav{padding:12px 10px!important}.navlinks{gap:2px!important;overflow-x:auto;max-width:70vw}.navlinks a{padding:7px 8px;font-size:.68rem;white-space:nowrap}.hub-hero{min-height:0!important;padding:58px 0 68px!important;gap:34px!important}.retro-hero h1,.retro-hero-copy h1{font-size:clamp(3.1rem,14vw,4.8rem)!important}.station-main section{margin:18px 0 34px!important;padding:25px 19px!important}.section-head h2,.station-main section h2{font-size:clamp(2.2rem,10vw,3.1rem)!important}.ride-console{right:8px!important;bottom:76px!important}.music-player{left:9px!important;bottom:9px!important}}
 @media(prefers-reduced-motion:reduce){.studio-petal,.studio-wave-lines path,.studio-audio-waveform span{animation:none!important}.card,.notebook-card,.album-card{transition:none!important}}
 
-</style>
+
+    /* 1990s hand-painted anime cel treatment — visual skin only */
+    :root{
+      color-scheme:light;
+      --bg:#eee6d3;--panel:#f5eddb;--muted:#716f5d;--text:#292d27;
+      --pink:#a96558;--lav:#718b7d;--line:#42483b55;
+      --cel-ink:#34382f;--cel-sage:#8fa58a;--cel-teal:#668b83;
+      --cel-cream:#f4ecd8;--cel-ochre:#c99b51;--cel-rose:#b97970;
+    }
+    html{background:var(--bg)}
+    body{
+      background:
+        radial-gradient(ellipse at 14% 9%,#c5b88a45,transparent 34rem),
+        radial-gradient(ellipse at 88% 43%,#a7b8a050,transparent 36rem),
+        var(--bg);
+      color:var(--text);
+    }
+    body:after{
+      content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.105;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+      mix-blend-mode:multiply;
+    }
+    a{color:inherit}
+    .nav{border-color:var(--line)}
+    .brand span,.side-brand span,.vibe-brand span{color:var(--cel-rose)}
+    .navlinks{color:var(--muted)}
+    .navlinks a:hover,.textlink:hover,.socials a:hover{color:var(--cel-rose)}
+    .eyebrow,.notebook-kicker{color:#8e594d}
+    .hero h1,.section-head h2,.notebook-card h3,.quote,.album-cover-title{
+      text-shadow:1px 0 #b9797020,-1px 0 #668b8320;
+    }
+    .hero h1 em{
+      background:none;color:#718b7d;
+      -webkit-text-stroke:.7px var(--cel-ink);
+      text-shadow:2px 2px 0 #c99b5140;
+    }
+    .lead,.about p{color:#55594b}
+    .btn{
+      border:2px solid var(--cel-ink);border-radius:3px;
+      box-shadow:3px 3px 0 var(--cel-ink);background:var(--cel-cream);
+      color:var(--cel-ink);transition:transform .16s ease,box-shadow .16s ease;
+    }
+    .btn.primary{
+      background:var(--cel-ochre);color:#292d27;border:2px solid var(--cel-ink);
+    }
+    .btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--cel-ink)}
+    .portrait .orb{
+      background:radial-gradient(circle at 35% 28%,#e8d8ac 0 15%,#a8b89a 16% 47%,#668b83 48% 75%,#40594e 76%);
+      border:3px solid var(--cel-ink);border-radius:48% 52% 46% 54%;
+      box-shadow:7px 7px 0 #34382f35,0 0 0 7px #f4ecd8;
+    }
+    .orb:before,.orb:after{display:none}
+    .monogram{color:#3d5146;text-shadow:3px 3px 0 #f4ecd8}
+    .float,.photo-picker,.sidebar-toggle,.music-launcher{
+      color:var(--cel-ink);background:var(--cel-cream);
+      border:2px solid var(--cel-ink);border-radius:4px;
+      box-shadow:3px 3px 0 #34382f55;backdrop-filter:none;
+    }
+    .float{animation:float 7s ease-in-out infinite}
+    .photo-picker:hover,.sidebar-toggle:hover{background:#e6d3a7}
+    section{border-color:var(--line)}
+    .card,.timeline-item,.skill-group,.credential,.notebook-card,.album-card,.side-card,.language-pill{
+      color:var(--text);background:var(--cel-cream);
+      border:2px solid var(--cel-ink);border-radius:4px;
+      box-shadow:4px 4px 0 #34382f35;
+    }
+    .card:hover,.album-card:hover{
+      transform:translate(-1px,-1px);border-color:var(--cel-ink);
+      box-shadow:6px 6px 0 #34382f45;background:#f8f0dd;
+    }
+    .card p,.timeline-item p,.skill-group p,.credential span,.notebook-card p,
+    .album-meta span,.album-detail,.section-head p{color:#666958}
+    .timeline-date,.project .arrow{color:#95634b}
+    .timeline-org{color:#526b5e}
+    .tag{color:#465d51;border:1.5px solid #526b5e;background:#dce2d1;border-radius:3px}
+    .quote,.feature-note{color:#55594b;border-color:var(--cel-rose)}
+    .credential a.credential-link{color:#526f63}
+    .credential a.credential-link:hover{color:#965c50}
+    .language-pill{background:#e5e8d8}
+    .project-status{color:#855b3f}
+    .notebook-card:after{border-color:#526b5e30;box-shadow:0 0 0 18px #526b5e0b,0 0 0 38px #526b5e08}
+    .album-cover.music{background:linear-gradient(145deg,#786b57,#b77c70 58%,#e0c59d)}
+    .album-cover.art{background:linear-gradient(145deg,#526c5c,#8fa58a 55%,#d7c49a)}
+    .album-cover.nature{background:linear-gradient(145deg,#40594e,#78988a 55%,#d9c99f)}
+    .album-cover.making{background:linear-gradient(145deg,#695c4a,#9c8c67 55%,#d5b78a)}
+    .album-cover:before{border-color:#fff9;box-shadow:0 0 0 18px #ffffff20,0 0 0 38px #ffffff12}
+    .album-cover:after{border-color:#fff9;background:#ffffff20}
+    .vibe-player{
+      color:var(--text);background:#eee6d3f7;border:2px solid var(--cel-ink);
+      border-radius:5px;backdrop-filter:none;box-shadow:5px 5px 0 #34382f45;
+    }
+    .vibe-kicker,.vibe-artist,.vibe-note{color:#666958}
+    .vibe-art,.vibe-btn.play,.music-launcher{
+      background:var(--cel-ochre);color:#292d27;border:2px solid var(--cel-ink);
+    }
+    .vibe-btn,.vibe-collapse,.vibe-song{
+      color:var(--text);background:#e2e4d5;border:1.5px solid #596052;border-radius:3px;
+    }
+    .vibe-song:hover,.vibe-song.active{background:#d5dfd0;border-color:#526b5e}
+    .editor-sidebar{
+      color:var(--text);background:#eee6d3f7;border-left:2px solid var(--cel-ink);
+      backdrop-filter:none;box-shadow:-5px 0 0 #34382f35;
+    }
+    .side-title,.side-sub,.side-note,.range-line{color:#666958}
+    .side-card{background:#f7f0df}
+    .side-label{color:#55594b}
+    .side-input,.side-select{
+      color:var(--text);background:#f8f1df;border:1.5px solid #596052;border-radius:3px;
+    }
+    .side-input:focus,.side-select:focus{border-color:#668b83}
+    .side-range{accent-color:#668b83}
+    .side-btn{
+      color:var(--text);background:#e3e6d8;border:1.5px solid #596052;border-radius:3px;
+    }
+    .side-btn.primary{color:#292d27;background:#c99b51;border:2px solid var(--cel-ink)}
+    .profile-display-name{color:#8e594d}
+    footer{color:var(--muted)}
+    @media(prefers-reduced-motion:reduce){body:after{display:none}}
+
+  </style>
 <title>SUDHA. STUDIO — Orbital Station 07</title><style>
 body{min-height:100vh;background:radial-gradient(ellipse at 18% 8%,#58458a55,transparent 38rem),radial-gradient(ellipse at 88% 45%,#247b8c38,transparent 34rem),linear-gradient(145deg,#080d22,#101a35 60%,#111328);color:#f2f3ff}
 .wrap{width:min(1180px,calc(100% - 36px));margin:0 auto}.station-hud{margin:18px 0 12px}.nav{position:relative;top:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.navlinks{display:flex;flex-wrap:wrap;gap:10px}.navlinks a{color:#c5d5ef;text-decoration:none}.brand{text-decoration:none}
