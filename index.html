@@ -1523,6 +1523,33 @@ body.dock-arrival .orbital-console{border-color:#a65f49;box-shadow:4px 5px 0 #29
 }
 @media(prefers-reduced-motion:reduce){.orbital-flight-craft.fly{animation:none!important}.orbital-map,.orbital-destination{transition:none!important}body.dock-arrival .station-track>section#contact{animation:none!important}}
 </style>
+
+<style id="station-typography-safe-margin">
+/* Keep every written element comfortably inside each station's inner bleed/safe line. */
+body .station-track .page-fit{
+  box-sizing:border-box!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  padding:clamp(14px,2.1vw,30px)!important;
+}
+body .station-track .page-fit > *,
+body .station-track .page-fit :is(h1,h2,h3,h4,p,li,a,label,span,strong,em,small,blockquote,figcaption){
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+  overflow-wrap:anywhere!important;text-wrap:pretty;
+}
+body .station-track .page-fit :is(h1,h2,h3,h4,p,li,blockquote,figcaption){
+  margin-inline:0!important;
+}
+body .station-track .page-fit :is(ul,ol){
+  padding-inline-start:1.25em!important;margin-inline:0!important;
+}
+body .station-track .page-fit :is(.section-head,.retro-hero-copy,.about,.timeline-item,.skill-group,.credential,.notebook-card,.album-card,.approach-step,.practice-item){
+  min-width:0!important;max-width:100%!important;
+}
+@media(max-width:760px){
+  body .station-track .page-fit{padding:10px!important}
+}
+</style>
+
 </head><body id="top" class="journey-locked"><div class="journey-intro" id="rideIntro" role="dialog" aria-modal="true" aria-label="Welcome to Sudha portfolio"><div class="ride-orbit" aria-hidden="true"></div><span class="ride-spark one" aria-hidden="true">✳</span><span class="ride-spark two" aria-hidden="true">✦</span><span class="ride-spark three" aria-hidden="true">✧</span><div class="ride-intro-content"><h1 class="ride-intro-title">Ready for<br><span>the ride?</span></h1><p class="ride-intro-copy">A little journey through biomedical engineering, ideas, experiments and the things I love making. Pick a direction, follow your curiosity.</p><button class="start-ride-button" id="startRide" type="button">START RIDE <span aria-hidden="true">↗</span></button></div></div><div class="reading-progress" id="readingProgress"></div><div class="studio-atmosphere" aria-hidden="true"><span class="studio-petal petal-a"></span><span class="studio-petal petal-b"></span><span class="studio-petal petal-c"></span><span class="studio-petal petal-d"></span><span class="studio-petal petal-e"></span></div><div class="wrap"><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="#top">SUDHA<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#beyond">Creative</a><a href="#bookshelf">Bookshelf</a><a href="#contact">Contact</a></div></nav><main class="station-main"><header class="hub-hero retro-hero">
   <div class="retro-hero-copy">
     <div class="hub-label">✦ PERSONAL PORTFOLIO · EARTH ORBIT STATION 07</div>
