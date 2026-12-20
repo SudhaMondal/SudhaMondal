@@ -1233,7 +1233,7 @@ body.deck-mode .back-top{display:none!important}
 @media(max-width:480px){.deck-directory-grid{grid-template-columns:1fr}.station-destination{min-height:135px}.deck-page-controls{gap:7px}.deck-page-controls a{max-width:48%}}
 @media(prefers-reduced-motion:reduce){body.deck-mode main section[data-sector].deck-visible{animation:none}}
 </style><style id="immersive-journey-refresh">:root{--paper:#f7f4ed;--ink:#171827;--muted:#626477;--blue:#3946d8;--orange:#ff6548;--yellow:#f4c95d;--line:#d9d7d0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:var(--paper)!important;background-image:radial-gradient(#1718270a .7px,transparent .7px)!important;background-size:6px 6px!important;color:var(--ink)!important;font-family:'DM Sans',sans-serif!important;overflow-x:hidden}body.journey-locked{overflow:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:90px}html,body{height:100%;overflow:hidden!important;overscroll-behavior:none!important}body{background:var(--paper)!important;background-image:radial-gradient(#1718270a .7px,transparent .7px)!important;background-size:6px 6px!important;color:var(--ink)!important;font-family:'DM Sans',sans-serif!important;overflow-x:hidden}body.journey-locked{overflow:hidden}
 .wrap{width:min(1440px,100%)!important;margin:0 auto!important;padding:0 clamp(18px,4vw,58px) 18px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}.station-hud{display:none!important}
 .site-nav{position:sticky!important;top:0!important;z-index:80!important;display:flex!important;justify-content:space-between!important;gap:20px!important;margin:0 calc(clamp(18px,4vw,58px)*-1)!important;padding:15px clamp(18px,4vw,58px)!important;border:0!important;border-bottom:1px solid #17182718!important;border-radius:0!important;background:#f7f4eddf!important;backdrop-filter:blur(18px)!important;box-shadow:none!important}
 .site-nav .brand{font:900 1.12rem 'DM Sans',sans-serif!important;letter-spacing:-.07em!important;color:var(--ink)!important}.site-nav .brand span{color:var(--orange)!important}.site-nav .navlinks{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;max-width:78vw!important;overflow-x:auto!important;scrollbar-width:none}.site-nav .navlinks a{padding:8px 11px!important;border:1px solid transparent!important;border-radius:999px!important;color:#55586b!important;font-size:.73rem!important;font-weight:700!important;white-space:nowrap!important}.site-nav .navlinks a:hover,.site-nav .navlinks a.active{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
@@ -1660,56 +1660,18 @@ body.dock-arrival .orbital-console{border-color:#a65f49;box-shadow:4px 5px 0 #29
  sections.forEach(s=>reveal.observe(s));
  const active=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.classList.toggle('active',a.hash==='#'+id));rail.forEach(a=>a.classList.toggle('active',a.hash==='#'+id));}}),{rootMargin:'-25% 0px -65% 0px'});
  sections.forEach(s=>active.observe(s));
- const update=()=>{const max=document.documentElement.scrollHeight-innerHeight; if(progress)progress.style.width=((max>0?scrollY/max:0)*100)+'%';if(topButton)topButton.classList.toggle('show',scrollY>650);};
- addEventListener('scroll',update,{passive:true});update();
- topButton?.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.hash);if(target){e.preventDefault();if(intro&&!intro.hidden)startRide();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.hash);}}));
+ const update=()=>{if(progress)progress.style.width='0%';if(topButton)topButton.classList.remove('show');};update();
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.hash);if(target){e.preventDefault();if(intro&&!intro.hidden)startRide();const page=target.closest('.station-track > .hub-hero,.station-track > section[data-sector]');const slides=[...document.querySelectorAll('.station-track > .hub-hero,.station-track > section[data-sector]')];const index=page?slides.indexOf(page):-1;if(index>=0)window.__stationNavigate?.(index);history.replaceState(null,'',a.hash);}}));
  document.querySelector('.brand')?.setAttribute('href','#top');
 })();
 </script>
-<script data-interactive-ride-v2>
-(()=> {
- const root=document.documentElement;
- root.setAttribute('data-interactive-ride-v2','');
- const sections=[...document.querySelectorAll('main section[data-sector]')];
- if(!sections.length)return;
- const consoleDock=document.createElement('nav');
- consoleDock.className='ride-console';
- consoleDock.setAttribute('aria-label','Journey controls');
- consoleDock.innerHTML='<button type="button" class="ride-prev" aria-label="Previous section" title="Previous section">↑</button><div class="ride-meter" aria-hidden="true"><i></i></div><button type="button" class="ride-next" aria-label="Next section" title="Next section">↓</button><button type="button" class="ride-replay" aria-label="Replay intro" title="Replay intro">↺</button>';
- document.body.appendChild(consoleDock);
- const meter=consoleDock.querySelector('.ride-meter i');
- let active=0,raf=0;
- const go=(index)=>{const i=Math.max(0,Math.min(sections.length-1,index));sections[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
- consoleDock.querySelector('.ride-prev').addEventListener('click',()=>go(active-1));
- consoleDock.querySelector('.ride-next').addEventListener('click',()=>go(active+1));
- consoleDock.querySelector('.ride-replay').addEventListener('click',()=>{const intro=document.getElementById('rideIntro');if(intro){intro.hidden=false;requestAnimationFrame(()=>{intro.classList.remove('dismissed');document.body.classList.add('journey-locked');});}});
- const update=()=>{raf=0;let best=Infinity;sections.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top-Math.max(80,innerHeight*.22));if(d<best){best=d;active=i;}});meter.style.width=((active+1)/sections.length*100)+'%';};
- const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update);};addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);update();
- // Pointer-reactive depth on cards, with touch and reduced-motion fallbacks.
- const canTilt=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(canTilt){document.querySelectorAll('.card,.notebook-card,.album-card,.timeline-item,.approach-step').forEach(el=>{
-  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--pointer-x',(x*100)+'%');el.style.setProperty('--pointer-y',(y*100)+'%');const tiltX=(.5-y)*5,tiltY=(x-.5)*6;el.style.transform='perspective(900px) rotateX('+tiltX+'deg) rotateY('+tiltY+'deg) translateY(-3px)';});
-  el.addEventListener('pointerleave',()=>{el.style.transform='';});
- });}
- const intro=document.getElementById('rideIntro');
- if(intro&&canTilt){intro.addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*22,y=(e.clientY/innerHeight-.5)*22;intro.style.setProperty('--intro-x',x+'px');intro.style.setProperty('--intro-y',y+'px');});}
- // The hero illustration drifts gently with the scroll position.
- const hero=document.querySelector('.hero,.hub-hero');
- let scrollFrame=0;
- addEventListener('scroll',()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;if(!hero)return;const y=Math.min(90,scrollY*.12);hero.style.setProperty('--journey-drift',y+'px');});},{passive:true});
- if(hero){hero.style.setProperty('position','relative');const style=document.createElement('style');style.textContent='[data-interactive-ride-v2] .hero .portrait,[data-interactive-ride-v2] .hub-hero .portrait{transform:translate3d(0,calc(var(--journey-drift,0px)*-.28),0);transition:transform .12s linear}';document.head.appendChild(style);}
- // Keep the controls out of the way of text fields and dialogs.
- document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select,[contenteditable=true]'))consoleDock.style.opacity='.22';});
- document.addEventListener('focusout',()=>consoleDock.style.opacity='1');
-})();
-</script>
+
 
 <script data-desk-interactions-v1>
 (()=> {
  const $=(s,r=document)=>r.querySelector(s);
  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
- const go=(hash)=>{const el=$(hash);if(!el)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',hash);if(hash==='#dance'||hash==='#violin'){setTimeout(()=>el.focus({preventScroll:true}),550);}};
+ const go=(hash)=>{const el=$(hash);if(!el)return;const pages=$('.station-track > .hub-hero,.station-track > section[data-sector]');const page=el.closest('.station-track > .hub-hero,.station-track > section[data-sector]');const index=page?pages.indexOf(page):-1;if(index>=0)window.__stationNavigate?.(index);history.replaceState(null,'',hash);if(hash==='#dance'||hash==='#violin'){setTimeout(()=>el.focus({preventScroll:true}),550);}};
  // Direct object-to-section links.
  $$('[data-desk-target]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.deskTarget)));
  const monitor=$('.scene-monitor');
