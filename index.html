@@ -1471,6 +1471,58 @@ body .scene-mug span{font-size:17px;filter:sepia(.35)}
 body .scene-mug:before{content:"";position:absolute;left:9px;top:-13px;width:14px;height:12px;border-top:1.5px solid #a78b69;border-radius:50%;transform:rotate(-18deg);opacity:.72}
 @media(max-width:520px){body .scene-monitor{left:4%!important;width:39%!important}body .scene-mug{right:7%!important;bottom:16%!important}}
 </style>
+
+<style id="orbital-station-ride-v3">
+:root{--orbit-ink:#293b35;--orbit-paper:#f7f0df;--orbit-sage:#9eae8b;--orbit-teal:#5d8e86;--orbit-rust:#c87956;--orbit-amber:#d9a75e}
+.orbital-console{position:fixed;z-index:240;left:50%;bottom:15px;transform:translateX(-50%);width:min(760px,calc(100vw - 36px));padding:10px 13px 11px;background:#f7f0dff2;border:2px solid var(--orbit-ink);border-radius:5px 15px 5px 15px;box-shadow:4px 5px 0 #293b35,0 14px 38px #293b3530;color:var(--orbit-ink);font:800 10px 'Nunito',sans-serif;backdrop-filter:blur(14px)}
+.orbital-console-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.orbital-console-brand{display:flex;align-items:center;gap:8px;letter-spacing:.13em}
+.orbital-console-brand i{width:7px;height:7px;border-radius:50%;background:#71977d;box-shadow:0 0 0 4px #71977d25}
+.orbital-readout{color:#6b7869;font-size:9px;letter-spacing:.09em;text-align:right}
+.orbital-destinations{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.orbital-destination{min-width:0;min-height:38px;padding:6px 4px;border:1.5px solid #aeb49b;border-radius:3px 9px;background:#fff9e9;color:#43594b;font:900 9px 'Nunito',sans-serif;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.orbital-destination span{display:block;font-size:14px;line-height:1.15;margin-bottom:2px}
+.orbital-destination:hover{transform:translateY(-2px);background:#e4ead9;box-shadow:2px 3px 0 #b7bea8}
+.orbital-destination[aria-current="location"]{background:#dce6d7;border-color:#526f60;box-shadow:inset 0 0 0 1px #526f60}
+.orbital-destination.visited:after{content:"✓";display:inline-block;margin-left:3px;color:#6c8a70}
+.orbital-console-tools{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.orbital-map-toggle,.orbital-map-close{border:1.5px solid #9eaa91;background:#fff9e9;color:#42594b;border-radius:3px 8px;padding:5px 9px;font:900 9px 'Nunito',sans-serif;cursor:pointer}
+.orbital-map-status{color:#7b806e;font-size:8px;letter-spacing:.1em}
+.orbital-map{position:fixed;z-index:239;right:18px;bottom:116px;width:min(310px,calc(100vw - 36px));padding:15px;background:#f7f0dff5;border:2px solid var(--orbit-ink);border-radius:5px 15px;box-shadow:4px 5px 0 #293b35,0 15px 38px #293b3530;color:var(--orbit-ink);opacity:0;visibility:hidden;transform:translateY(10px) scale(.98);transform-origin:bottom right;transition:.22s ease}
+.orbital-map.open{opacity:1;visibility:visible;transform:none}
+.orbital-map-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:900 12px 'Nunito',sans-serif;letter-spacing:.12em}
+.orbital-map-sub{font-size:9px;color:#748071;margin:-5px 0 12px}
+.orbital-map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.orbital-map-node{position:relative;min-height:54px;padding:7px 5px;border:1px solid #b9b99f;background:#fff9e9;border-radius:3px 9px;color:#536657;text-align:center;font:800 9px 'Nunito',sans-serif;cursor:pointer}
+.orbital-map-node b{display:block;font-size:16px;margin-bottom:2px}
+.orbital-map-node.visited{background:#e3eadb;border-color:#8fa38b}
+.orbital-map-node.current{outline:2px solid #bd8068;outline-offset:1px;background:#f0dfc8}
+.observation-overlay{position:absolute;z-index:8;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;--view-x:0px;--view-y:0px}
+.observation-overlay:before{content:"OBSERVATION WINDOW  /  EARTH ORBIT";position:absolute;top:13px;left:15px;padding:5px 8px;background:#f7f0dfd9;border:1px solid #344a43;color:#40594b;font:900 8px 'Nunito',sans-serif;letter-spacing:.12em;transform:translate3d(calc(var(--view-x)*-.18),calc(var(--view-y)*-.18),0)}
+.observation-overlay:after{content:"";position:absolute;inset:10px;border:1px solid #fff9e8a8;box-shadow:inset 0 0 45px #e8dfc055;transform:translate3d(calc(var(--view-x)*-.08),calc(var(--view-y)*-.08),0)}
+.observation-star{position:absolute;right:14%;top:18%;width:9px;height:9px;background:#f8e4a8;border-radius:50%;box-shadow:0 0 0 7px #f8e4a833,0 0 18px #f8e4a8;transform:translate3d(calc(var(--view-x)*.35),calc(var(--view-y)*.35),0)}
+.observation-craft{position:absolute;right:22%;top:31%;width:33px;height:13px;border:1px solid #344a43;border-radius:60% 45% 45% 60%;background:linear-gradient(90deg,#c87956,#f1d8a0);box-shadow:0 0 12px #f8e4a866;transform:translate3d(var(--view-x),var(--view-y),0) rotate(-13deg)}
+.observation-craft:before,.observation-craft:after{content:"";position:absolute;top:3px;width:10px;height:6px;background:#789b86;border:1px solid #344a43}
+.observation-craft:before{left:-6px;transform:skewY(-25deg)}.observation-craft:after{right:-6px;transform:skewY(25deg)}
+.orbital-flight-craft{position:fixed;z-index:280;left:-110px;top:72%;width:72px;height:28px;pointer-events:none;opacity:0}
+.orbital-flight-craft:before{content:"";position:absolute;left:17px;top:5px;width:40px;height:17px;border:2px solid #293b35;border-radius:65% 45% 45% 65%;background:linear-gradient(90deg,#c87956,#f3dba5);box-shadow:0 0 18px #d9a75e88}
+.orbital-flight-craft:after{content:"";position:absolute;left:0;top:10px;width:30px;height:7px;background:linear-gradient(90deg,transparent,#c87956);filter:blur(3px)}
+.orbital-flight-craft.fly{animation:orbitalFly 1.05s cubic-bezier(.2,.7,.2,1) both}
+@keyframes orbitalFly{0%{opacity:0;left:-90px;top:78%;transform:rotate(-14deg) scale(.65)}15%{opacity:1}75%{opacity:1}100%{opacity:0;left:110vw;top:18%;transform:rotate(-8deg) scale(1.08)}}
+body.dock-arrival .station-track>section#contact{animation:dockArrival .95s cubic-bezier(.2,.7,.2,1) both}
+body.dock-arrival .orbital-console{border-color:#a65f49;box-shadow:4px 5px 0 #293b35,0 0 0 5px #d9a75e35,0 14px 38px #293b3530}
+@keyframes dockArrival{0%{filter:brightness(1)}25%{filter:brightness(1.14) sepia(.12)}100%{filter:brightness(1)}}
+@media(max-width:760px){
+ .orbital-console{bottom:8px;width:calc(100vw - 16px);padding:8px 8px 7px}
+ .orbital-destinations{gap:3px}
+ .orbital-destination{min-height:34px;padding:4px 1px;font-size:7px}
+ .orbital-destination span{font-size:12px}
+ .orbital-console-brand{font-size:8px}.orbital-readout{font-size:7px}
+ .orbital-map{right:8px;bottom:102px}
+ .observation-overlay:before{font-size:7px;top:8px;left:8px}
+}
+@media(prefers-reduced-motion:reduce){.orbital-flight-craft.fly{animation:none!important}.orbital-map,.orbital-destination{transition:none!important}body.dock-arrival .station-track>section#contact{animation:none!important}}
+</style>
 </head><body id="top" class="journey-locked"><div class="journey-intro" id="rideIntro" role="dialog" aria-modal="true" aria-label="Welcome to Sudha portfolio"><div class="ride-orbit" aria-hidden="true"></div><span class="ride-spark one" aria-hidden="true">✳</span><span class="ride-spark two" aria-hidden="true">✦</span><span class="ride-spark three" aria-hidden="true">✧</span><div class="ride-intro-content"><h1 class="ride-intro-title">Ready for<br><span>the ride?</span></h1><p class="ride-intro-copy">A little journey through biomedical engineering, ideas, experiments and the things I love making. Pick a direction, follow your curiosity.</p><button class="start-ride-button" id="startRide" type="button">START RIDE <span aria-hidden="true">↗</span></button></div></div><div class="reading-progress" id="readingProgress"></div><div class="studio-atmosphere" aria-hidden="true"><span class="studio-petal petal-a"></span><span class="studio-petal petal-b"></span><span class="studio-petal petal-c"></span><span class="studio-petal petal-d"></span><span class="studio-petal petal-e"></span></div><div class="wrap"><div class="station-hud"><span><i class="hud-dot"></i>STATION ONLINE · ALL DECKS CONNECTED</span><span class="hud-right"><span>SECTOR EARTH ORBIT</span><strong>CREW MEMBER: SUDHA</strong></span></div><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="#top">SUDHA<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#beyond">Creative</a><a href="#bookshelf">Bookshelf</a><a href="#contact">Contact</a></div></nav><div class="journey-rail" aria-label="Journey progress"><a href="#about" aria-label="about"><span>about</span></a><a href="#research" aria-label="research"><span>research</span></a><a href="#notebook" aria-label="notebook"><span>notebook</span></a><a href="#projects" aria-label="projects"><span>projects</span></a><a href="#education" aria-label="education"><span>education</span></a><a href="#credentials" aria-label="credentials"><span>credentials</span></a><a href="#skills" aria-label="skills"><span>skills</span></a><a href="#learning" aria-label="learning"><span>learning</span></a><a href="#languages" aria-label="languages"><span>languages</span></a><a href="#experience" aria-label="experience"><span>experience</span></a><a href="#publication" aria-label="publication"><span>publication</span></a><a href="#approach" aria-label="approach"><span>approach</span></a><a href="#beyond" aria-label="beyond"><span>beyond</span></a><a href="#bookshelf" aria-label="bookshelf"><span>bookshelf</span></a><a href="#album" aria-label="album"><span>album</span></a><a href="#contact" aria-label="contact"><span>contact</span></a></div><main class="station-main"><header class="hub-hero retro-hero">
   <div class="retro-hero-copy">
     <div class="hub-label">✦ PERSONAL PORTFOLIO · EARTH ORBIT STATION 07</div>
@@ -2050,4 +2102,95 @@ body .retro-hero h1 span{
 
 
 
+
+<aside class="orbital-console" aria-label="Space station navigation console">
+ <div class="orbital-console-head"><div class="orbital-console-brand"><i></i> ORBITAL STATION 07 · FLIGHT DECK</div><div class="orbital-readout" id="orbitalReadout">SYSTEMS NOMINAL · COMMAND DECK</div></div>
+ <nav class="orbital-destinations" aria-label="Mission destinations">
+  <button class="orbital-destination" data-destination="about"><span>⌂</span>COMMAND</button>
+  <button class="orbital-destination" data-destination="education"><span>◉</span>MISSION</button>
+  <button class="orbital-destination" data-destination="research"><span>✳</span>RESEARCH</button>
+  <button class="orbital-destination" data-destination="projects"><span>◇</span>PROJECTS</button>
+  <button class="orbital-destination" data-destination="publication"><span>⌁</span>COMMS</button>
+  <button class="orbital-destination" data-destination="beyond"><span>✦</span>PERSONAL</button>
+  <button class="orbital-destination" data-destination="contact"><span>⇧</span>DOCKING</button>
+ </nav>
+ <div class="orbital-console-tools"><span class="orbital-map-status" id="orbitalMapStatus">0 / 7 DESTINATIONS VISITED</span><button class="orbital-map-toggle" id="orbitalMapToggle" type="button" aria-expanded="false">OPEN STAR MAP ↗</button></div>
+</aside>
+<section class="orbital-map" id="orbitalMap" aria-label="Station navigation map">
+ <div class="orbital-map-title"><span>STATION SCHEMATIC</span><button class="orbital-map-close" id="orbitalMapClose" type="button">CLOSE ×</button></div>
+ <p class="orbital-map-sub">Select a module to set your course. Visited modules are marked.</p>
+ <div class="orbital-map-grid" id="orbitalMapGrid"></div>
+</section>
+<div class="orbital-flight-craft" id="orbitalFlightCraft" aria-hidden="true"></div>
+
+<script id="orbital-station-ride-controller">
+(()=> {
+ const main=document.querySelector('.station-main'),track=document.querySelector('.station-track');
+ if(!main||!track||window.__orbitalRideV3)return;window.__orbitalRideV3=true;
+ const destinations=[
+  {id:'about',name:'Command Deck',icon:'⌂'},
+  {id:'education',name:'Mission Control',icon:'◉'},
+  {id:'research',name:'Research Lab',icon:'✳'},
+  {id:'projects',name:'Project Bay',icon:'◇'},
+  {id:'publication',name:'Communications',icon:'⌁'},
+  {id:'beyond',name:'Personal Orbit',icon:'✦'},
+  {id:'contact',name:'Docking Port',icon:'⇧'}
+ ];
+ const consoleEl=document.querySelector('.orbital-console'),map=document.getElementById('orbitalMap');
+ const mapGrid=document.getElementById('orbitalMapGrid'),craft=document.getElementById('orbitalFlightCraft');
+ const readout=document.getElementById('orbitalReadout'),status=document.getElementById('orbitalMapStatus');
+ const visited=new Set(),slides=[...track.children];
+ const byId=id=>slides.findIndex(s=>s.id===id);
+ const jump=id=>{const index=byId(id);if(index>=0&&typeof window.__stationNavigate==='function')window.__stationNavigate(index)};
+ destinations.forEach(d=>{
+  const b=document.createElement('button');b.type='button';b.className='orbital-map-node';b.dataset.destination=d.id;
+  b.innerHTML='<b>'+d.icon+'</b>'+d.name;b.addEventListener('click',()=>jump(d.id));mapGrid.appendChild(b);
+ });
+ consoleEl.querySelectorAll('[data-destination]').forEach(b=>b.addEventListener('click',()=>jump(b.dataset.destination)));
+ const toggle=document.getElementById('orbitalMapToggle'),close=document.getElementById('orbitalMapClose');
+ const setMap=open=>{map.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'CLOSE STAR MAP ×':'OPEN STAR MAP ↗'};
+ toggle.addEventListener('click',()=>setMap(!map.classList.contains('open')));close.addEventListener('click',()=>setMap(false));
+ document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/input|textarea|select/i.test(e.target.tagName)){setMap(!map.classList.contains('open'))}});
+ let previous=-1,landingTimer;
+ function sync(){
+  const active=slides.findIndex(s=>s.classList.contains('page-active'));if(active<0)return;
+  const slide=slides[active],id=slide.id||'command';
+  const destination=destinations.find(d=>d.id===id)||destinations.find(d=>byId(d.id)<=active&&byId(d.id)>=0)||destinations[0];
+  const currentId=destination.id;
+  consoleEl.querySelectorAll('.orbital-destination').forEach(b=>{
+   const on=b.dataset.destination===currentId;b.toggleAttribute('aria-current',on);
+   if(on)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');
+   b.classList.toggle('visited',visited.has(b.dataset.destination));
+  });
+  mapGrid.querySelectorAll('.orbital-map-node').forEach(b=>{
+   b.classList.toggle('visited',visited.has(b.dataset.destination));
+   b.classList.toggle('current',b.dataset.destination===currentId);
+  });
+  readout.textContent='SYSTEMS NOMINAL · '+destination.name.toUpperCase();
+  status.textContent=visited.size+' / 7 DESTINATIONS VISITED';
+  if(destinations.some(d=>d.id===id))visited.add(id);
+  if(active!==previous){
+   if(previous>=0){craft.classList.remove('fly');void craft.offsetWidth;craft.classList.add('fly')}
+   document.body.classList.toggle('dock-arrival',id==='contact');
+   if(id==='contact'){clearTimeout(landingTimer);landingTimer=setTimeout(()=>document.body.classList.remove('dock-arrival'),1300)}
+   previous=active;
+  }
+  consoleEl.querySelectorAll('.orbital-destination').forEach(b=>b.classList.toggle('visited',visited.has(b.dataset.destination)));
+  mapGrid.querySelectorAll('.orbital-map-node').forEach(b=>b.classList.toggle('visited',visited.has(b.dataset.destination)));
+  status.textContent=visited.size+' / 7 DESTINATIONS VISITED';
+ }
+ const observer=new MutationObserver(sync);slides.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));
+ sync();
+ const scene=document.querySelector('.anime-scene');
+ if(scene){
+  const overlay=document.createElement('div');overlay.className='observation-overlay';overlay.setAttribute('aria-hidden','true');
+  overlay.innerHTML='<span class="observation-star"></span><span class="observation-craft"></span>';scene.appendChild(overlay);
+  scene.addEventListener('pointermove',e=>{
+   const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   overlay.style.setProperty('--view-x',(x*17).toFixed(1)+'px');overlay.style.setProperty('--view-y',(y*13).toFixed(1)+'px');
+  },{passive:true});
+  scene.addEventListener('pointerleave',()=>{overlay.style.setProperty('--view-x','0px');overlay.style.setProperty('--view-y','0px')},{passive:true});
+ }
+})();
+</script>
 </body></html>
